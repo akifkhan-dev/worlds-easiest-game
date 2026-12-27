@@ -3,7 +3,7 @@
 const SPEED=2.35, SPAN=2180, SECTIONS=6, ROOMS=720
 const themes=['Sunset','Glacier','Orchid','Ember','Lagoon','Eclipse','Honey','Static','Jade','Mirage','Frost','Velvet']
 const titles=['Courtesy call','Loose ends','Free trial','Short cut','Fine print','Blind trust','Last chance','Mind the gap','Quiet please','Early exit','No refunds','Good intentions','False alarm','Thin ice','You first','Easy money','Lost signal','Floor plan','Double dare','Night shift']
-const trapNames=['Retreating spike','Ambush spike','Trapdoor','Low ceiling','Buried teeth','Laser gate','Pendulum','Twin peaks','False flag','Drop press','Trip wire','Boomerang','Broken bridge','Hurdle','Orbit','Ghost teeth']
+const trapNames=['Retreating spike','Ambush spike','Trapdoor','Low ceiling','Buried teeth','Laser gate','Pendulum','Twin peaks','False flag','Drop press','Trip wire','Boomerang','Broken bridge','Hurdle','Orbit','Flicker teeth']
 const nameOf=n=>themes[Math.floor(n/10)%themes.length]+' · '+titles[(n*7+Math.floor(n/20))%titles.length]
 function randomSeed(n){
  return m=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return Math.floor(n*m/4294967296)}
@@ -11,24 +11,50 @@ function randomSeed(n){
 function shuffle(list,r){
  for(let i=list.length-1;i>0;i--){let j=r(i+1);[list[i],list[j]]=[list[j],list[i]]}return list
 }
-function course(room,section,attempt,difficulty){
+// Only the location and difficulty seed the scenery, never deaths or retries.
+function course(room,section,difficulty){
  const r=randomSeed(13973+room*10903+section*217+difficulty*47)
  const deck=shuffle(Array.from({length:16},(_,i)=>i),r)
- const order=shuffle(deck.filter(k=>k>1),r)
- const change=randomSeed(7171+room*503+section*199+attempt*311+difficulty*17)
- const offset=attempt%10
- const first=section===0?(offset<2?offset:order[offset-2]):deck[offset]
+ const first=section===0?4:deck[0]
+ const change=randomSeed(7171+room*503+section*199+difficulty*17)
  const pool=shuffle(deck.filter(k=>k!==first),change)
  const tempo=Math.min(1,room/240)*.18+difficulty*.16
- const list=[]
- for(let j=0;j<10;j++){
-  const kind=j?pool[j-1]:first
-  const x=155+j*216+(j?change(43)-21:0)
-  list.push({x,kind,phase:change(100),speed:1+tempo+change(10)/100,
-    width:30+change(10)+difficulty*6,trigger:null})
- }
- return list
+ return Array.from({length:10},(_,slot)=>({
+  slot,kind:slot?pool[slot-1]:first,x:155+slot*216+(slot?change(29)-14:0),
+  phase:change(100),speed:1+tempo+change(10)/100,width:30+change(10)+difficulty*6,
+  trigger:null
+ }))
 }
+// A single plate downstream of the last collision changes its response.
+// The original prop still animates even when safe. The first retry drops the floor.
+function outcome(room,section,attempt){
+ if(!attempt)return 0
+ const order=shuffle([2,3,4,5,6,7,8,9,10],randomSeed(18239+room*3151+section*97))
+ return [1,...order][(attempt-1)%10]
+}
+function reaction(a,code,frame){
+ const elapsed=a.trip==null||a.trip>frame?-1:frame-a.trip
+ const x=a.x+72,u=Math.max(0,elapsed),speed=a.speed
+ let b={style:'plate',x,y:167,h:3,w:40,active:false,warn:elapsed>=0}
+ if(!code||elapsed<0)return b
+ const tick=u*speed
+ if(tick<8)return b
+ b.active=true
+ switch(code){
+  case 1: Object.assign(b,{style:'pit',w:44});break
+  case 2: Object.assign(b,{style:'beam',w:7,y:140,h:27});break
+  case 3: Object.assign(b,{style:'teeth',w:16,x:x+21-Math.min(42,(tick-8)*1.7),y:151,h:16});break
+  case 4: Object.assign(b,{style:'press',y:0,h:Math.min(167,94+(tick-8)*6),w:25});if(tick>49)b.h=94;break
+  case 5: Object.assign(b,{style:'saw',x:x+12*Math.sin(tick*.09),y:141+10*Math.cos(tick*.23),w:16,h:16});break
+  case 6: Object.assign(b,{style:'pit',x:x+Math.sin(tick*.1)*13,w:31});break
+  case 7: Object.assign(b,{style:'wall',w:24,h:33,y:134});break
+  case 8: Object.assign(b,{style:'beam',w:9,y:69,h:98,active:tick%91<54,warn:tick%91>78});break
+  case 9: Object.assign(b,{style:'teeth',w:40,h:16,y:151,active:tick%69<48,warn:tick%69>59});break
+  case 10: Object.assign(b,{style:'press',y:0,w:37,h:Math.min(167,108+Math.sin((tick-13)*.088)*70)});break
+ }
+ return b
+}
+function surfaceAt(x,b){return b.active&&b.style==='pit'&&Math.abs(x-b.x)<b.w/2-3}
 // Each shape has its own collision box. All hazards leave a safe waiting area.
 function shape(a,frame){
  const {kind:k,x,speed:s,width:w,phase}=a
@@ -57,4 +83,4 @@ function shape(a,frame){
 function collision(x,y,b){
  return b.active&&b.style!=='pit'&&x+5>b.x-b.w/2&&x-5<b.x+b.w/2&&y+14>b.y+1&&y<b.y+b.h-1
 }
-if(typeof module!=='undefined')module.exports={course,shape,collision,ROOMS,SPAN,SPEED,SECTIONS}
+if(typeof module!=='undefined')module.exports={course,outcome,reaction,surfaceAt,shape,collision,ROOMS,SPAN,SPEED,SECTIONS}
