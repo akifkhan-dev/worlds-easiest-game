@@ -3,7 +3,7 @@ const {course,reaction,outcome,surfaceAt,shape,collision,ROOMS,SPAN,SPEED,SECTIO
 const hours=ROOMS*SECTIONS*Math.ceil(SPAN/SPEED)/216000
 assert(hours>=18)
 console.log('Minimum hours',hours)
-const ctx={fillRect(){},save(){},restore(){},translate(){},createLinearGradient(){return {addColorStop(){}}}}
+const ctx={fillRect(){},save(){},restore(){},scale(){},translate(){},createLinearGradient(){return {addColorStop(){}}}}
 const elements={},get=id=>elements[id]??={style:{},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false}}
 const sandbox={document:{getElementById:get,querySelectorAll:()=>[]},location:{hash:''},requestAnimationFrame(){},localStorage:{},setTimeout(){},setInterval(){},clearInterval(){},clearTimeout(){},onkeydown:null,onkeyup:null,onblur:null,onpagehide:null,assert,Audio:class{pause(){} play(){return Promise.resolve()}},console}
 const source=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
@@ -39,6 +39,68 @@ start(daily[0],'daily');for(let j=0;j<3;j++){for(let i=0;i<SECTIONS;i++)checkpoi
 assert.equal(db.stage,1);assert.equal(db.section,1)
 for(let n=0;n<3;n++){db.stage=ROOMS-1;db.section=0;start(db.stage);for(let i=0;i<SECTIONS;i++)checkpoint();assert(decision);ending(n)}
 assert.equal(db.endings.length,3)
+assert(lines.length>=200)
+assert(voices.every(v=>v.playbackRate===1.08))
+assert.equal(new Set(lines).size,lines.length)
+db.speech=false
+db.stage=3;db.section=0;db.misses[5]=8;db.diff=3;start(3)
+assert.equal(traps[2].kind,5);db.misses[1]=13;reset();assert.equal(traps[2].kind,5)
+checkpoint();assert.equal(traps[2].kind,1)
+for(let k=0;k<7;k++){deathLength=35;lossStyle=k;dead=10;draw(100)}
+start(2);for(let i=0;i<6;i++)checkpoint()
+assert(showtime);for(let i=0;i<239;i++){step();if(i%60===0)draw(0)}
+assert.equal(idx,3);assert(!showtime)
+const seen=new Set()
+for(let i=0;i<11;i++){
+ start(i)
+ for(section=0;section<6;section++){
+  reset()
+  for(let a of traps){if(a.trick!=null)seen.add(a.trick);p.x=a.x;draw(800)}
+ }
+}
+assert.equal(seen.size,10)
+console.log('All ten tricks, worlds, personal focus, deaths and credit drop checked')
+// Evaluate real game ticks while trying short sequences of normal inputs.
+function clearSection(){
+ started=true
+ for(let slot=0;slot<traps.length;slot++){
+  const mark=traps[slot].x
+  held={right:true}
+  while(!dead&&p.x<mark-106)step()
+  assert(!dead,'approach '+idx+' '+slot)
+  const snapshot=JSON.stringify({t,p,traps,buffer,gotSeal})
+  let pass=false
+  for(let delay=0;delay<=170&&!pass;delay+=6){
+   for(let j of [-1,24,15,30,10,5,36,42,50,55,60]){
+    const snap=JSON.parse(snapshot)
+    t=snap.t;p=snap.p;traps=snap.traps;buffer=snap.buffer;gotSeal=snap.gotSeal;dead=0;held={}
+    for(let k=0;k<delay;k++)step()
+    held.right=true
+    for(let k=0;k<84&&!dead;k++){
+     if(k===j){buffer=7;held.jump=true}
+     step()
+    }
+    if(!dead&&p.y<=153){pass=true;break}
+   }
+  }
+  assert(pass,'no crossing '+idx+' '+section+' '+slot)
+ }
+ const old=section
+ for(let k=0;k<180&&old===section&&!finish&&!dead;k++)step()
+ assert(!dead&& (old!==section||finish))
+}
+db.diff=0
+for(let i=0;i<5;i++){
+ start(i*5+1,'practice');assert.equal(boss,i)
+ clearSection();assert(finish)
+}
+console.log('All five boss battles cleared')
+
+for(let i=0;i<11;i++){
+ db.diff=i%3;start(i)
+ for(let k=0;k<6;k++){clearSection();if(finish)break}
+ assert(finish);console.log('world',i)
+}
 `,sandbox)
 // Sweep all courses, retry decks and activation patterns.
 let counts=new Set()

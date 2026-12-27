@@ -33,9 +33,10 @@ function beep(hz,end,d=.1){if(!db.sound||!ac)return;let o=ac.createOscillator(),
 function unlock(n){if(!db.badges.includes(n)){db.badges.push(n);toast('★ '+badges[n][0]);save()}}
 const lines=["Off you go. How hard can it be?","Oh, magnificent. Straight into it.","Gravity sends its regards.","That was the easy bit.","Well. You showed that spike.","Same plan again? Bold.","I blinked. Did we win?","Beautiful landing. Wrong planet.","I almost stood up for that.","You’ve got a real gift for this.","Take your time. I’m paid by the hour.","Oh, you survived. How inconvenient.","Right. Who left that door open?","Fine. You can have my job.","You’re free. Try not to trip.","You came back. Of course you did."]
 lines.push(...["That looked expensive.","Have you tried staying alive?","An interesting use of the jump button.","The judges have left.","Well, it worked in your head.","You rehearsed that, didn’t you?","I’ll mark that down as research.","Quite the little speed bump.","Good news. Nobody saw that.","Even the flag looked away.","I was rooting for the floor.","That’s one way to stop.","Did the button owe you money?","I’d clap, but you’d miss the beat.","All that confidence. Lovely.","We’ll edit that bit out.","I’ve seen better timing in a queue.","You make this look difficult.","Oh, we’re improvising now.","Was that the plan? Really?","Your reflexes are still loading.","The scenery’s doing most of the work.","I see we’ve abandoned strategy.","I’d blame the controller too.","That was brave. Brief, but brave.","Did you want a countdown?","A masterclass in what to avoid.","I’ve made a note. It says, why?","You nearly made it look deliberate.","The replay’s going to be exquisite.","I’ll cancel the parade.","You’re very consistent. Unfortunately.","Somewhere, a tutorial is crying.","Your thumbs have filed a complaint.","That’s going straight in the trailer.","I’d love to hear your reasoning.","Fascinating. Do it slower.","You saw that coming. Eventually.","Shall I give you a minute?","I admire the commitment.","The suspense was almost unbearable.","Right. Let’s pretend that counted.","That flag’s getting lonely.","The floor has trust issues.","You landed precisely where you shouldn’t.","That spike barely had to move.","A little late on the jump there.","You cleared it. I owe someone money."])
+lines.push(...["Are you jumping or making popcorn?","The floor would like a word.","Careful, you'll wear out the sky.","Is the ground charging you rent?","Save a jump for the obstacle.","You've done enough hopping for a lifetime.","The ceiling's starting to recognise you.","Do you land on special occasions?","Ah, a fascinating impression of a statue.","I'll put the kettle on.","We're losing daylight here.","Blink twice if you're still playing.","Lovely spot for a picnic.","I'll be in my dressing room.","Are we waiting for a bus?","The flag isn't coming to you.","We really must stop meeting here.","This bit again. My favourite.","You two should exchange numbers.","That's practically your home address.","You've worn a groove in that spot.","A local landmark at this point.","Do you have a season ticket?","I could draw this bit from memory.","Look who remembered the controls.","I kept your little square warm.","Been practising? We'll see.","I thought you'd made a clean getaway.","There goes my quiet evening.","Did you miss me that much?","Welcome back to the scene of the crime.","Oh good. The sequel.","Who taught you to do that?","Clean through. Check the footage.","I had a whole speech prepared.","Someone's been doing their homework.","Well, there goes my afternoon.","Save some talent for tomorrow.","Did you swap hands with a professional?","That was almost offensively tidy.","You've upset the tutorial.","Read the instructions. Then duck.","The lesson has developed opinions.","Your homework is trying to kill you.","Class dismissed. Eventually.","The teacher's marked you down.","Did you skip the first page?","There will be a practical exam.","The architect has revised the plans.","Mind the moving masonry.","That wall was a late addition.","Planning permission denied.","The blueprint was upside down.","That's a load bearing mistake.","Try the tradesman's entrance.","Lovely brickwork. Shame about the runner.","Even the clock's impatient.","Tick tock. That's your cue.","Was that a second or a week?","Time flies when you're panicking.","You're behind schedule.","The minute hand has a temper.","You might want a new watch.","Right on time. For a disaster.","Catch the flag if it'll let you.","That checkpoint has legs.","It's shy around strangers.","You've frightened the finish line.","The flag has other plans.","Try asking it nicely.","It was closer a moment ago.","It can smell desperation.","Finally. A speaking role.","Welcome to my side of the glass.","Mind the microphone.","I do my own stunts.","Try dodging a punchline.","Is this thing on?","Let's settle this in the booth.","I've been looking forward to this.","You trusted the sign. Adorable.","I never said the sign was accurate.","That's what you get for reading.","An arrow is just a suggestion.","The fine print's on the other side.","Who puts directions in a trap?","You really pressed it.","Big red button. Tiny impulse control.","Curiosity wins again.","That button was there for decoration.","I'm amazed it took you that long.","Didn't even hesitate, did you?","That flag's got teeth.","A convincing little forgery.","You fell for the cheap one.","The real flag sends its apologies.","That's a very expensive shortcut.","Looks can be terribly inconvenient.","You jumped. It took notes.","Everything you do, it does better.","You taught it that.","A charming little double act.","Stop giving it ideas.","It learnt from the best. Apparently.","You thought that was over?","Encore. By unpopular demand.","It followed you home.","You forgot to check behind you.","There's always a second opinion.","The past has caught up with you.","Roll the credits. Quickly.","What a magnificent ending.","Go on. Take a bow.","Congratulations. Probably.","Enjoy this very convincing parade.","You've beaten the entire game. Obviously.","Sorry, wrong envelope.","There was a page stuck together.","That was the rehearsal.","Did I say finished?","The spikes have formed a fan club.","Pointy end first again.","You could sell tickets to that.","Another donation to the spike collection.","They do come with a warning.","You found the sharp bit.","Try going over it this time.","Give the poor spike a rest.","The laser doesn't take requests.","That's one way to get a tan.","You walked into a light bulb.","Red means stop. Traditionally.","The beam was there first.","Quick as a flash. Almost.","You can't outrun light.","You make a lovely silhouette.","What a remarkable little crater.","Down you go, as advertised.","I'll send a lift.","There was a bridge in the budget.","Nice dive. No water.","The abyss says hello.","The gap appreciates your business.","That was a very short flight.","You were practically there.","I could hear the applause starting.","One more step would've done it.","You could almost touch the flag.","That one hurt me as well.","A photo finish. Delete the photo.","The champagne's going back on ice.","Oh, that's going to sting.","I've noticed a pattern.","You have a type. It's dangerous.","Consider this a bespoke humiliation.","I've arranged a little extra practice.","Your favourite obstacle is back.","You made this personal.","I know exactly what you hate.","I've tailored the course to your talents."])
 const cast=['Chip','Nova','Bolt','Iris','Moss','Glitch'],colors=['#ffe363','#ff7a91','#69fcd1','#cb9aff','#b7ef6a','#7acaff']
-const levels=['Cheeky','Cruel','Unhinged']
-let db={fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
+const levels=['Cheeky','Cruel','Unhinged','Personal']
+let db={fx:-1,misses:Array(16).fill(0),focus:4,focusKey:'',lastSeen:0,daily:null,fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
 try{
  if(localStorage.easyV2){
   const previous=JSON.parse(localStorage.easyV2)
@@ -50,8 +51,8 @@ const day=Math.floor(Date.now()/86400000),daily=[0,1,2].map(i=>(day*37+i*103)%RO
 const badges=[['Skill Issue','Fail in the first room'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Fail near a checkpoint'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Touch a fake flag'],['Flawless Logic','Finish a clean room'],['One More Try','Fail 50 times'],['I Hate This Game','Reach an ending'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Clear a daily without dying'],['Déjà Vu','Beat a personal record'],['Read the Fine Print','Collect a gold seal']]
 let mode='story',idx=db.stage,leg=0,section=db.section,attempt=db.attempt,elapsed=db.elapsed,total=0,loss=0,p,t,traps,held={},buffer,started,dead,trace,last,film=null,finish=false,choosing=false,voiceIndex=10,clean=!elapsed,seal,gotSeal,draft=db.avatar,diff=db.diff,challengeTarget=0
 let target=db.target
-const voices=[new Audio('narrator.mp3'),new Audio('quips.mp3')]
-for(const clip of voices)clip.preload='auto'
+const voices=[new Audio('narrator.mp3'),new Audio('quips.mp3'),...Array.from({length:4},(_,i)=>new Audio('booth'+i+'.mp3'))]
+for(const clip of voices){clip.preload='auto';clip.preservesPitch=true;clip.playbackRate=1.08}
 let speechStop,serial=0,pending=null
 // Every automatic reaction uses the same rolling exclusion list, including endings.
 const neutral=[6,8,9,10,30,34,41,51,52,54,55,56,57]
@@ -71,7 +72,9 @@ function say(preferred,failed=false){
  $('line').textContent=lines[n]
  stopVoice()
  if(!db.speech)return
- const clip=voices[Number(n>=16)],width=n<16?4:3.3,start=(n<16?n:n-16)*width
+ const bank=n<16?0:n<64?1:2+Math.floor((n-64)/40)
+ const clip=voices[bank],width=bank===0?4:bank===1?3.3:3.5,start=(bank===0?n:bank===1?n-16:(n-64)%40)*width
+ clip.playbackRate=1.08
  const token=serial
  clip.currentTime=start+.02
  clip.play().then(()=>{
@@ -95,22 +98,270 @@ function toggleVoice(){db.speech=!db.speech;voiceLabel();if(!db.speech)stopVoice
 const fmt=n=>n>=3600?Math.floor(n/3600)+'m '+((n%3600)/60).toFixed(1)+'s':(n/60).toFixed(2)+'s'
 let raceDifficulty=0
 const difficulty=()=>mode==='daily'?1:mode==='race'?raceDifficulty:db.diff
-const id=()=>mode==='daily'?'d'+day+'-'+leg:'r'+idx+'L'+difficulty()
+const id=()=>mode==='practice'?'p'+idx+'L'+difficulty():mode==='daily'?'d'+day+'-'+leg:'r'+idx+'L'+difficulty()
 function persist(){
  if(mode==='story'&&idx===db.stage&&!finish)Object.assign(db,{section,attempt,elapsed,target})
  save()
 }
+const sets=['Sunset','Wet lab','Fairground','Desktop','Notebook','Silent film','Inverted city','CRT','Neon','Papercraft','The booth']
+const roomTitle=i=>sets[worldFor(i)]+' · '+titles[i%titles.length]
+const tips=['Watch the floor','Bubble jets lift you','Ride the bouncing saw','Close the pop-up by jumping','A pencil draws a pit','Move between cuts','Gravity looks upside down','Watch the scan line','Cross the pulse on green','Leap the folded edge','Avoid the sound wave']
+const villains=['Tutorial','Architect','Stopwatch','Checkpoint','Narrator']
+const effects=['Pixels','Balloon','Toast','UFO','Headstone','Soul','Skill issue']
+const unlockAt=[0,3,8,15,25,40,60]
+const personal=()=>db.fails>=20||db.stage>=3
+const range=(a,n=8)=>Array.from({length:n},(_,i)=>a+i)
+const worldFor=n=>n===0?0:1+(n-1)%10
+const bossFor=n=>n===ROOMS-1?4:n%5===1?Math.floor(n/5)%5:-1
+const fanfare=new Audio('victory.mp3')
+let showtime=0,boss=-1,world=0,lossStyle=0,deathLength=0,chain=0,previousHit='',idle=0,leaps=0,rest=0
+let challengeFocus=-1
+function prepare(){
+ world=worldFor(idx)
+ boss=section===SECTIONS-1?bossFor(idx):-1
+ idle=leaps=rest=0
+ if(difficulty()===3&&boss<0){
+  const key=idx+'-'+section
+  if(mode==='race')challengeFocus=challengeFocus<0?4:challengeFocus
+  else if(db.focusKey!==key){
+   db.focusKey=key
+   db.focus=db.misses.indexOf(Math.max(...db.misses))
+   save()
+  }
+  const kind=mode==='race'?challengeFocus:db.focus
+  for(const slot of [2,6,9]){
+   const a=traps[slot];a.kind=kind;a.speed=1.24+slot*.032;a.phase=(a.phase+slot*17)%100
+  }
+ }
+ if(boss>=0){
+  for(const a of traps)a.duel=boss
+ }else{
+  if(world)traps[5].zone=world
+  traps[3].trick=(idx*3+section*2)%10
+  traps[7].trick=(idx*3+section*2+1)%10
+ }
+}
+function liveShape(a,frame){
+ const b=shape(a,frame),x=a.x,u=a.trigger==null?0:Math.max(0,frame-a.trigger)
+ const form=(style,y,w,h,offset=0,active=true)=>({style,x:x+offset,y,w,h,active})
+ const pulse=(frame+a.phase)%110
+ if(a.duel!=null){
+  switch(a.duel){
+   case 0:return a.slot%2?form('roof',0,54,125):form('teeth',143,28,24)
+   case 1:return a.slot%2?form('pit',167,37,3,12*Math.sin(frame*.045+a.phase)):form('wall',137,24,30,22*Math.sin(frame*.062+a.phase))
+   case 2:return form('beam',68,14,99,0,((frame+22*Math.sin(frame/32)+a.phase)%150)<55)
+   case 3:return form('bait',150,18,17,Math.min(37,u*.72))
+   case 4:return a.slot%2?form('press',0,28,128+39*Math.cos(pulse*.057)):form('wave',143,27,24,15*Math.cos(frame*.07))
+  }
+ }
+ switch(a.zone){
+  case 1:return form('jet',126,30,41)
+  case 2:return form('saw',128+22*Math.cos(pulse*.057),16,16)
+  case 3:return form('popup',139,42,28,0,!(a.closed<=frame))
+  case 4:return form('pit',167,Math.min(50,2*u),3)
+  case 5:return form('shutter',68,14,99,0,pulse<44)
+  case 7:return form('scan',75+80*pulse/110,34,7)
+  case 8:return form('beam',58,14,109,0,pulse<55)
+  case 9:return form('fold',167-Math.min(32,u),30,Math.min(32,u))
+  case 10:return form('wave',145,32,22,20*Math.cos(frame*.084))
+ }
+ switch(a.trick){
+  case 0:return form('safe',151,44,16)
+  case 1:return (idx+section)%2?form('roof',0,36,128):form('teeth',151,26,16)
+  case 2:return form('tile',151,18,16,Math.min(32,Math.max(0,u-30)*1.05))
+  case 3:return form('teeth',151,34,16)
+  case 4:return form(u<30?'bait':'teeth',146,25,21)
+  case 5:return form('bridge',167,58,2,0,false)
+  case 6:return form('button',155,25,12,0,false)
+  case 7:return form('copy',a.jump<=frame?153-Math.max(0,Math.sin((frame-a.jump)*Math.PI/38))*54:153,14,14,0,a.jump<=frame&&frame-a.jump<39)
+  case 8:return form('wall',138,20,29)
+  case 9:return form('teeth',151,19,16,0,false)
+ }
+ return b
+}
+function afterShape(a,frame){
+ if(a.code)return reaction(a,a.code,frame)
+ if(a.trick===9||a.trick===6&&a.pressed<=frame){
+  let b=reaction(a,a.trick===9?3:8,frame)
+  if(a.trick===9&&a.trip<=frame)b=reaction(a,3,frame-7)
+  return b
+ }
+ return reaction(a,0,frame)
+}
+function notice(a){
+ if(a.trick===8)say([41,51,35,54,28,19])
+ if(a.slot===0&&t>0&&attempt===0){
+  if(boss>=0)say(range(104+8*boss))
+  else if(difficulty()===3&&section%2===0)say(range(216))
+ }
+}
+function updateHabits(dir){
+ if(dir||held.jump)idle=0
+ else if(++idle===480)say(range(72))
+ if(++rest>105)leaps=0
+}
+function mock(reason,slot,fallback){
+ const a=traps[slot],key=[idx,section,slot].join('.')
+ chain=key===previousHit?chain+1:1;previousHit=key
+ if(slot>=0&&mode==='story'&&!a.code&&a.trick==null&&a.duel==null&&a.zone==null)db.misses[a.kind]++
+ if(chain>=3&&chain%2)return range(80)
+ if(a?.duel!=null)return range(104+8*boss)
+ if(a?.trick!=null&&a.trick!==0&&a.trick!==8){
+  const start=[0,144,168,144,156,144,150,162,144,168][a.trick]
+  return range(start,6)
+ }
+ if(p.x>SPAN-226)return range(208)
+ if(reason==='fall')return range(200)
+ if(reason==='spike')return range(184)
+ if(a&&['beam','scan'].includes(liveShape(a,t).style))return range(192)
+ return fallback
+}
+function effectsMenu(){
+ modal('Death animations','<p>Choose a favourite or shuffle unlocked animations.</p>'+btn('Shuffle','setEffect(-1)',db.fx===-1)+effects.map((v,i)=>db.fails>=unlockAt[i]?btn(v,'setEffect('+i+')',db.fx===i):'<article>'+v+'<span>'+unlockAt[i]+' deaths</span></article>').join(''))
+}
+function setEffect(i){db.fx=i;save();effectsMenu()}
+function dieArt(x,y){
+ const u=1-dead/deathLength,h=Math.min(151,y)
+ switch(lossStyle){
+ case 1:if(u<.74){const w=14+23*u;rect(x-w/2,h+14-w,w,w,colors[db.avatar]);rect(x-4,h-6,2,4,ink);rect(x+3,h-6,2,4,ink);return}break
+ case 2:rect(x-14,h+2,28,14,'#bbc5da');rect(x-10,h+3,20,3,ink);rect(x-7,h-3-32*Math.sin(u*Math.PI),14,12,'#db873d');rect(x-5,h-2-32*Math.sin(u*Math.PI),10,10,'#ffda90');return
+ case 3:rect(x-18,h-58,36,6,mint);rect(x-9,h-65,18,8,'#a381ff');rect(x-11,h-52,22,66,'#8fffd84a');sprite(c,x-7,h-u*49,1,t,db.avatar);return
+ case 4:rect(x-14,h-9,28,24,'#ccc1e2');letters(c,'RIP',x-8,h,1,ink);return
+ case 5:c.save();c.globalAlpha=1-u;rect(x-7,h-u*54,14,14,'white');rect(x-4,h-u*54+4,2,4,ink);rect(x+2,h-u*54+4,2,4,ink);c.restore();return
+ case 6:rect(x-39,h-29,78,19,'#ff566d');letters(c,'SKILL ISSUE',x-32,h-23,1,ink);return
+ }
+ for(let i=0;i<14;i++){let r=u*31;rect(x+Math.cos(i*3)*r,h+Math.sin(i*3)*r,3,3,colors[db.avatar])}
+}
+function credits(){
+ showtime=1;held={};started=false;say(range(174,6))
+ if(db.sound){fanfare.volume=.45;fanfare.currentTime=0;fanfare.play().catch(()=>{})}
+}
+function creditFrame(){
+ const u=showtime
+ rect(0,0,480,216,'#141127')
+ for(let i=0;i<98;i++)rect(i*71%480,(i*59+u*(1+i%3))%216,3,4,colors[i%6])
+ letters(c,'YOU WIN',179,31,3,mint)
+ const roll=['DIRECTED BY   THE FLAG','STUNTS   YOU','SPECIAL THANKS   GRAVITY','THE END']
+ roll.forEach((v,i)=>{let y=217+i*25-u*1.08;if(y>60)letters(c,v,240-v.length*3,y,1,'white')})
+ if(u<196)rect(197,155,86,3,mint)
+ sprite(c,233,140+Math.max(0,u-196)**2*.12,1,t,db.avatar)
+}
+function bossArt(type,x,frame,n){
+ const hp=10-Math.min(10,Math.max(0,Math.floor((x-33)/216)))
+ rect(130,7,220,22,ink);letters(c,villains[type].toUpperCase(),139,14,1,mint)
+ for(let i=0;i<10;i++)rect(246+i*10,14,8,7,i<hp?'#ff677e':'#58446b')
+ if(!hp){letters(c,'K O',350,50,2,mint);return}
+ const y=52+5*Math.sin(frame*.08)
+ rect(345,y,48,34,ink);rect(348,y+3,42,28,colors[type])
+ rect(352,y+12,10,5,ink);rect(375,y+12,10,5,ink);rect(363,y+23,11,3,ink)
+ if(type===0)letters(c,'JUMP',357,y+4,1,ink)
+ if(type===1){rect(339,y-3,60,6,'orange');rect(350,y-13,38,11,'gold')}
+ if(type===2){rect(364,y-7,10,7,ink);for(let i=0;i<16;i++)rect(369+i*Math.sin(frame*.05),y+12+i*Math.cos(frame*.05),2,2,'white')}
+ if(type===3){rect(389,y-20,3,33,ink);rect(392,y-18,19,10,mint)}
+ if(type===4){rect(342,y+7,6,19,'#bb9aff');rect(390,y+7,6,19,'#bb9aff');rect(385,y+26,4,12,ink);rect(380,y+35,10,5,ink)}
+}
+function practice(){
+ modal('Boss practice','<p>Face any boss in a single section. Practice leaves campaign progress unchanged.</p>'+villains.map((v,i)=>btn(v,'start('+(i*5+1)+',&quot;practice&quot;)')).join(''))
+}
+function scene(n,now,scroll){
+ const w=worldFor(n)
+ if(!w)return sky(now,0,scroll)
+ const dark=['','#102b55','#391739','#273574','#e6dbbb','#25232e','#35204f','#0c3135','#191246','#965569','#381933'][w]
+ const bright=['','#38c6c2','#ee7952','#7253cd','#fffbe9','#c4c1ba','#e27bb1','#489887','#942cd8','#ffca89','#9b4557'][w]
+ let g=c.createLinearGradient(0,0,0,184);g.addColorStop(0,dark);g.addColorStop(1,bright);rect(0,0,480,216,g)
+ const h=now/1000
+ if(w===1){
+  for(let i=0;i<9;i++){
+   let x=i*70-(scroll*.18%70)
+   rect(x,12,44,170,'#114170');rect(x+4,20,36,132,'#2a989e')
+   rect(x+7,24,3,110,'#9cf4fb88')
+   for(let j=0;j<9;j++)rect(x+6+(j*13)%28,145-((h*15+j*41+i*19)%117),3,3,'#abfdef')
+  }
+ }else if(w===2){
+  for(let k=0;k<2;k++){
+   let x=125+k*330-scroll*.18%330
+   for(let i=0;i<10;i++){
+    let a=i*.628+h*.2
+    for(let r=0;r<61;r+=2)rect(x+r*Math.sin(a),95+r*Math.cos(a),2,2,'#803054')
+    rect(x+60*Math.sin(a)-6,95+60*Math.cos(a),12,9,'#fabb6a')
+   }
+   rect(x-3,91,6,79,'#72314a')
+  }
+  for(let i=0;i<30;i++)rect(i*17,15+8*Math.sin(i*.42),4,4,i%2?'#ffd890':'#ff7597')
+ }else if(w===3){
+  for(let i=0;i<5;i++){
+   let x=i*117-scroll*.15%117,y=20+i%3*27
+   rect(x,y,108,77,'#131c59');rect(x+2,y+2,104,73,'#9981ef');rect(x+2,y+2,104,12,'#4955b4')
+   letters(c,'ERROR',x+5,y+5,1,'white');letters(c,'X',x+97,y+5,1,'white')
+   for(let j=0;j<4;j++)rect(x+9,y+22+j*9,36+j*13,3,'#615d9c')
+  }
+ }else if(w===4){
+  for(let j=0;j<16;j++)rect(0,j*14,480,1,'#bbccc9')
+  for(let i=0;i<7;i++){let x=i*93-scroll*.2%93;rect(x,0,1,216,'#ed9996');letters(c,'JUMP',x+5,88+i%3*14,1,'#817e88')}
+ }else if(w===5){
+  for(let i=0;i<32;i++)rect(i*16,3,9,7,'#dedbd1')
+  rect(80,42,320,53,ink);letters(c,'A MINOR INCONVENIENCE',115,61,2,'white')
+  for(let i=0;i<5;i++)rect((i*101+h*14)%480,18,1,150,'#ffffff33')
+ }else if(w===6||w===8){
+  for(let i=0;i<24;i++){
+   let x=i*25-scroll*.3%25,y=40+(i+Math.floor(scroll*.3/25))*37%80
+   rect(x,y,23,140,dark)
+   for(let j=0;j<8;j++)rect(x+3,y+4+j*10,16,2,w===8?'#ee65e0':'#ffa6a3')
+  }
+  if(w===8)for(let i=0;i<26;i++)rect(i*20,0,1,167,'#b88bff44')
+ }else if(w===7){
+  for(let i=0;i<8;i++)rect(i*60,25,60,103,colors[i%6]+'55')
+  for(let i=0;i<46;i++)rect(0,i*4,480,2,'#11123366')
+  rect(0,h*41%167,480,4,'#a1ebdb66')
+ }else if(w===9){
+  for(let i=0;i<480;i+=2){
+   const y=65+Math.abs((i+scroll*.2)%154-77)
+   rect(i,y,2,149,'#ffddb2');rect(i,y+4,2,149,'#a3617a')
+   rect(i,119+Math.abs((i+scroll*.32)%82-41),2,80,'#542b50')
+  }
+ }else{
+  for(let i=0;i<60;i++){let height=15+21*(1+Math.sin(i*.48+h*4))*Math.abs(Math.cos(i*.7+h));rect(i*8,134-height,6,height,'#fa8999aa')}
+  rect(187,20,106,31,ink);letters(c,'ON AIR',205,28,2,'#ff747e')
+ }
+}
+function overlay(a,b,frame,x){
+ if(b.style==='jet'){
+  for(let i=0;i<10;i++)rect(b.x-15+i*3,165-((frame+i*19)%41),3,3,'#c1fcff')
+ }else if(b.style==='safe'){
+  spike(b.x-18,151);spike(b.x+2,151);rect(b.x-22,149,44,2,mint)
+ }else if(b.style==='bridge'){
+  rect(b.x-29,167,58,54,ink)
+  if(a.reveal<=frame)rect(b.x-29,167,58,4,mint)
+ }else if(b.style==='button'){
+  rect(b.x-13,159,26,8,ink);rect(b.x-10,a.pressed<=frame?161:155,20,6,'#ff4355')
+ }else if(b.style==='copy'){
+  rect(b.x-7,b.y,14,14,ink);rect(b.x-5,b.y+3,10,4,b.active?'#ff4365':mint)
+ }else if(b.style==='tile'){
+  rect(b.x-9,b.y,18,16,'#412c52');rect(b.x-9,b.y,18,3,mint);rect(b.x-4,b.y+6,8,2,'#ff4266')
+ }else if(['popup','fold','wave','scan','shutter'].includes(b.style)){
+  if(b.active){
+   rect(b.x-b.w/2,b.y,b.w,b.h,ink);rect(b.x-b.w/2+2,b.y+2,b.w-4,b.h-4,'#ff5777')
+   if(b.style==='popup')letters(c,'X',b.x+10,b.y+5,1,'white')
+   if(b.style==='wave')for(let i=-2;i<=2;i++)rect(b.x+i*4,b.y+6+Math.abs(i)*2,2,13-Math.abs(i)*3,'white')
+  }else rect(b.x-8,164,16,3,mint)
+ }else hazard(a,b,frame)
+ if(b.style!=='plate'&&a.trick===1&&b.x===a.x){rect(a.x-42,64,84,15,ink);letters(c,"DON'T JUMP",a.x-30,68,1,'white')}
+}
+
 function reset(){
- t=buffer=dead=0;p={x:30,y:153,vy:0,coy:5,face:1};started=false;held={};trace=[]
- traps=course(idx,section,difficulty())
+ t=buffer=dead=0;p={x:30,y:153,vy:0,coy:5,nextHit:249,face:1};started=false;held={};trace=[]
+ traps=course(idx,section,Math.min(2,difficulty()));prepare()
  if(target>=0)traps[target].code=outcome(idx,section,attempt)
  seal=traps[4].x+99;gotSeal=false
  $('level').textContent=mode==='daily'?'Daily '+(leg+1):'Room '+(idx+1)
- $('nameplate').textContent=nameOf(idx)
+ $('nameplate').textContent=boss>=0?villains[boss]:sets[world]+' · '+titles[idx%titles.length]
 }
 function fail(reason,slot=-1){
  if(dead||finish)return
- dead=23;db.fails++;loss++;clean=false
+ db.fails++;loss++;clean=false;if(db.fails===20)toast('Personal unlocked · Settings')
+ lossStyle=db.fx<0?db.fails%unlockAt.filter(v=>v<=db.fails).length:db.fx
+ if(unlockAt.includes(db.fails))toast('Unlocked · '+effects[unlockAt.indexOf(db.fails)])
+ deathLength=dead=lossStyle===0?23:35
  let near=p.x>SPAN-226
  if(near)db.near++
  if(reason==='fall')db.falls++
@@ -118,15 +369,24 @@ function fail(reason,slot=-1){
  if(idx===0)unlock(0);if(db.falls>=10)unlock(1);if(near)unlock(2);if(db.spikes>=10)unlock(3);if(db.fails>=50)unlock(6)
  if(slot>=0)target=slot
  const preferred=near?[8,25,58]:reason==='fall'?[2,7,26,59,60]:reason==='retry'?[5,28,38,49]:reason==='spike'?[4,1,61,62]:p.vy<0?[18,62]:[]
- say(preferred,true);beep(240,39,.28)
+ say(mock(reason,slot,preferred),true);beep(240,39,.28)
  last={path:trace,traps,idx,section,seal,avatar:db.avatar};if(slot>=0)attempt++;persist()
 }
 function step(){
+ if(showtime){
+  if(++showtime===240){showtime=0;fanfare.pause();advance();say(range(180,4))}
+  return
+ }
  if(dead){if(--dead===0)reset();return}
- if(!started)return
+ if(!started){if(!finish&&++idle===600)say(range(72));return}
  t++;db.time++;total++;elapsed++
  const dir=Number(!!held.right)-Number(!!held.left)
- if(buffer&&p.coy){p.vy=-6.2;p.coy=buffer=0;db.jumps++;beep(230,670)}
+ updateHabits(dir)
+ if(buffer&&p.coy){
+  rest=0
+  if(++leaps===5&&p.x<480)say(range(64))
+  for(const a of traps)if(a.trick===7&&Math.abs(a.x-p.x)<92&&a.jump==null)a.jump=t
+  p.vy=-6.2;p.coy=buffer=0;db.jumps++;beep(230,670)}
  if(buffer)buffer--
  if(!held.jump&&p.vy< -3.65)p.vy=-3.65
  if(dir)p.face=dir
@@ -134,9 +394,20 @@ function step(){
  let bottom=p.y+14;p.vy+=.32;p.y+=p.vy
  let pit=false,hit=null
  for(let a of traps){
-  if(a.trigger===null&&dir>0&&(p.x>=a.x-113||a===traps[0]))a.trigger=t
+  if(a.trigger===null&&dir>0&&(p.x>=a.x-113||a===traps[0])){a.trigger=t;notice(a)}
+  if(!a.code){
+   if(a.zone===3&&Math.abs(p.x-a.x)<45&&p.y<121&&a.closed==null)a.closed=t
+   if(a.trick===5&&Math.abs(p.x-a.x)<29&&p.y>=151&&a.reveal==null)a.reveal=t
+   if(a.trick===6&&!a.pressed&&Math.abs(p.x-a.x)<13&&p.y>142){a.pressed=t;a.trip=t;say(range(150,6))}
+   if(a.trick===9&&!a.trip&&p.x>=a.x+2)a.trip=t
+  }
   if(a.code&&a.trip==null&&p.x>=a.x+2)a.trip=t
-  const b=a.code?reaction(a,a.code,t):shape(a,t)
+  const b=a.code||a.trip!=null?afterShape(a,t):liveShape(a,t)
+  if(b.style==='jet'){if(Math.abs(p.x-a.x)<15&&p.y>=150&&p.vy>=0){p.vy=-5.2;p.y=149;p.coy=0}continue}
+  if(b.style==='safe'){
+   if(Math.abs(p.x-b.x)<23&&bottom<=151&&p.y>=137&&p.vy>=0){p.vy=0;p.y=137;p.coy=6}
+   continue
+  }
   if(surfaceAt(p.x,b)){pit=true;p.fallSlot=a.slot}
   if(collision(p.x,p.y,b))hit={slot:a.slot,style:b.style}
  }
@@ -146,6 +417,9 @@ function step(){
  if(trace.length<5400)trace.push([Math.round(p.x),Math.round(p.y),p.face,gotSeal])
  if(p.y>214)return fail('fall',p.fallSlot)
  if(hit){if(hit.style==='bait')unlock(4);return fail(hit.style==='teeth'?'spike':'trap',hit.slot)}
+ if(boss>=0&&p.x>p.nextHit){
+  p.nextHit+=216;beep(660,290,.085)
+ }
  if(p.x>=SPAN+30)checkpoint()
 }
 function checkpoint(){
@@ -163,9 +437,10 @@ function checkpoint(){
  if(mode==='daily'&&leg===2){unlock(8);if(!loss)unlock(9);if(db.daily?.day!==day||db.daily.time>total)db.daily={day,time:total}}
  save()
  if(mode==='story'&&idx===ROOMS-1)return finale()
- say([3,8,9,63])
+ if(mode==='story'&&idx%17===2){credits();return}
+ say(clean?range(96):[3,8,9,63])
  const score=mode==='daily'?total:elapsed
- modal(mode==='daily'&&leg===2?'Daily complete':'Room cleared','<p>'+nameOf(idx)+' · '+fmt(score)+' · '+loss+' deaths this session</p><p>'+lines[voiceIndex]+'</p>'+(challengeTarget?'<p>'+((score<challengeTarget)?'Target beaten!':'Target · '+fmt(challengeTarget))+'</p>':'')+btn('Challenge','share()')+btn('Replay','replay()')+btn('Rooms','choose()'))
+ modal(mode==='practice'?'Boss defeated':mode==='daily'&&leg===2?'Daily complete':'Room cleared','<p>'+(mode==='practice'?villains[boss]:roomTitle(idx))+' · '+fmt(score)+' · '+loss+' deaths this session</p><p>'+lines[voiceIndex]+'</p>'+(challengeTarget?'<p>'+((score<challengeTarget)?'Target beaten!':'Target · '+fmt(challengeTarget))+'</p>':'')+btn('Challenge','share()')+btn('Replay','replay()')+btn('Rooms','choose()'))
 }
 let decision=false
 function finale(){
@@ -257,47 +532,58 @@ function hazard(a,b,frame){
 function draw(now){
  const f=film?.path[film.frame],n=film?film.idx:idx,frame=film?film.frame+1:t
  const [x,y,d,got]=f||[p.x,p.y,p.face,gotSeal],cam=Math.max(0,Math.min(SPAN-380,x-112)),theme=Math.floor(n/10)%12
- sky(now,theme,cam)
- const inverted=n>2&&(n*7+(film?film.section:section))%9===4
+ if(showtime){creditFrame();return}
+ const zone=worldFor(n),part=film?film.section:section,vs=part===5?bossFor(n):-1
+ scene(n,now,cam)
+ const inverted=zone===6&&vs<0
  if(inverted){c.save();c.translate(0,216);c.scale(1,-1)}
- c.save();c.translate(-Math.floor(cam),0)
- let boxes=(film?film.traps:traps).filter(a=>a.x>cam-130&&a.x<cam+560).map(a=>[a,shape({...a,trigger:a.trigger>frame?null:a.trigger},frame)])
+ const zoom=(film?film.traps:traps).find(a=>a.trick===3&&a.trigger!=null&&frame>=a.trigger&&frame<a.trigger+100)
+ c.save()
+ if(zoom){
+  const factor=1-.18*Math.sin((frame-zoom.trigger)*Math.PI/100)
+  c.translate(0,167*(1-factor));c.scale(factor,factor)
+ }
+ c.translate(-Math.floor(cam),0)
+ let boxes=(film?film.traps:traps).filter(a=>a.x>cam-130&&a.x<cam+680).map(a=>[a,liveShape({...a,trigger:a.trigger>frame?null:a.trigger},frame)])
  // Harmless traps keep their original animation. A mint floor spans spent pits.
  const extras=[]
  for(const [a,b] of boxes){
   if(a.code&&b.style==='pit')b.active=false
-  extras.push([a,reaction(a,a.code,frame)])
+  extras.push([a,afterShape(a,frame)])
  }
  boxes.push(...extras);boxes.sort((a,b)=>a[1].x-b[1].x)
  let left=Math.floor(cam/561)*561
  for(let [,b] of boxes)if(b.active&&b.style==='pit'){
   let r=b.x-b.w/2;if(r>left)block([left,r-left,167]);left=Math.max(left,r+b.w)
  }
- if(left<cam+482)block([left,cam+482-left,167])
+ if(left<cam+622)block([left,cam+622-left,167])
  for(let [a,b] of boxes){
-  hazard(a,b,frame)
+  overlay(a,b,frame,x)
   if(a.code&&b.x<a.x+40&&Math.abs(x-b.x)<19)rect(b.x-8,165,16,2,mint)
  }
  if(!got){let sx=film?film.seal:seal;rect(sx-5,107,10,12,ink);rect(sx-4,108,8,10,'gold');rect(sx-2,109,2,7,'white')}
  flag(SPAN+30,false)
- if(dead&&!film){for(let i=0;i<14;i++){let r=(23-dead)*1.35;rect(x+Math.cos(i*3)*r,Math.min(199,y)+Math.sin(i*3)*r,3,3,colors[db.avatar])}}
+ if(dead&&!film)dieArt(x,y)
  else sprite(c,Math.round(x)-7,Math.round(y),d,frame,film?film.avatar:db.avatar)
  if(!started&&!film)letters(c,'YOU',22,128,1,'white')
  c.restore()
  if(inverted)c.restore()
+ if(vs>=0)bossArt(vs,x,frame,n)
+ else if(zone&&x<265){rect(10,10,205,19,ink);letters(c,tips[zone].toUpperCase(),16,16,1,mint)}
  if(film){rect(8,8,95,15,ink);letters(c,'REPLAY   ESC',13,12,1,mint)}
  $('clock').textContent=fmt(mode==='daily'?total:elapsed);$('deaths').textContent='☠ '+loss
  $('progress').style.width=100*((film?film.section:section)+Math.max(0,x-30)/SPAN)/SECTIONS+'%'
 }
 function btn(label,fn,primary=false){return '<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>'}
 function modal(title,html){
+ if(showtime){showtime=0;fanfare.pause();advance();return}
  held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
  if(!box.open)box.showModal();box.scrollTop=0;save()
 }
 box.oncancel=e=>{if(finish||choosing||decision)e.preventDefault()}
 function picker(){
  choosing=true
- modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
+ modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.slice(0,personal()?4:3).map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.','Your worst obstacle gets extra practice.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
  cast.forEach((_,i)=>sprite($('av'+i).getContext('2d'),5,8,1,0,i))
 }
 let boot=true
@@ -305,57 +591,62 @@ function enterGame(){
  choosing=false;db.avatar=draft;box.close();if(!boot&&db.diff!==diff)changeDifficulty(diff);db.diff=diff;save()
  if(boot&&location.hash){boot=false;challenge(location.hash.slice(1));return}
  else if(boot)start(db.stage)
- boot=false;say(db.time?[15,10]:[10])
+ boot=false
+ say(db.lastSeen&&Date.now()-db.lastSeen>172800000?range(88):diff===3?range(216):db.time?[15,10]:[10])
+ db.lastSeen=Date.now();save()
 }
 function rows(items){return items.map(([a,b])=>'<article>'+a+'<span>'+b+'</span></article>').join('')}
-function pause(){modal('Take your time.',btn('Resume','box.close()',true)+btn('Rooms','choose()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
+function pause(){modal('Take your time.',btn('Resume','box.close()',true)+btn('Rooms','choose()')+btn('Boss practice','practice()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
 function stats(){modal('Rage stats',rows([['Total deaths',db.fails],['Falls',db.falls],['Spike hugs',db.spikes],['Near misses',db.near],['Jumps',db.jumps],['Time donated',Math.floor(db.time/216000)+'h '+Math.floor(db.time/3600%60)+'m'],['Endings found',db.endings.length],['Gold seals',Object.keys(db.seals).length],['Awards',db.badges.length+'/'+badges.length]])+btn('Save scorecard','card()'))}
 function awards(){modal('Awards · '+db.badges.length+'/'+badges.length,rows(badges.map(([a,b],i)=>[db.badges.includes(i)?'<b>★ '+a+'</b>':'☆ '+a,b])))}
-function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+(mode==='story'?btn('Change avatar','picker()'):'')+levels.map((v,i)=>btn(v,'changeDifficulty('+i+')',i===db.diff)).join('')+'<p>Changing difficulty restarts the current section. Daily runs use Cruel. Saves stay in this browser.</p>')}
+function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+(mode==='story'?btn('Change avatar','picker()'):'')+btn('Death animations','effectsMenu()')+btn('Boss practice','practice()')+levels.slice(0,personal()?4:3).map((v,i)=>btn(v,'changeDifficulty('+i+')',i===db.diff)).join('')+'<p>Changing difficulty restarts the current section. Daily runs use Cruel. Saves stay in this browser.</p>')}
 function changeDifficulty(i){
  if(mode!=='story')return modal('Fixed difficulty','Return to the campaign to change difficulty.')
  db.diff=diff=i;target=-1;attempt=0;clean=false;reset();persist();box.close()
 }
 function choose(page=Math.floor(db.stage/12)){
  let html=btn('Resume campaign','start(db.stage)',true)+'<p>Unlocked rooms</p>'
- for(let i=page*12;i<=Math.min(db.stage,page*12+11);i++)html+=btn((i+1)+' '+nameOf(i)+(db.seals[i]?' ★':''),'start('+i+')')
+ for(let i=page*12;i<=Math.min(db.stage,page*12+11);i++)html+=btn((i+1)+' '+roomTitle(i)+(db.seals[i]?' ★':''),'start('+i+')')
  modal('Rooms',html+'<div>'+(page?btn('Earlier','choose('+(page-1)+')'):'')+(page*12+12<=db.stage?btn('Later','choose('+(page+1)+')'):'')+'</div>')
 }
 function start(i,m='story'){
+ showtime=0;fanfare.pause()
  mode=m;leg=total=loss=0;idx=i;finish=decision=false;challengeTarget=0
  let resume=m==='story'&&idx===db.stage
  target=resume?db.target:-1;section=resume?db.section:0;elapsed=resume?db.elapsed:0;attempt=resume?db.attempt:0;clean=!attempt&&!elapsed
+ if(m==='practice')section=5
  box.close();reset()
 }
-function dailyMenu(){modal('Daily challenge','<p>Three courses, one clock. Failed attempts count. Difficulty is fixed to Cruel.</p>'+rows(daily.map((r,i)=>[i+1,nameOf(r)]))+'<p>Today’s best · '+(db.daily?.day===day?fmt(db.daily.time):'—')+'</p>'+btn('Start daily',"start(daily[0],'daily')",true))}
-function records(){modal('Times & replay','<p>Watch your last attempt or check your best room times.</p>'+btn('Replay last attempt','replay()')+btn('Select room','choose()')+rows(Object.entries(db.times).reverse().slice(0,15).map(([k,v])=>[k.startsWith('r')?nameOf(parseInt(k.slice(1)))+' · '+levels[+k.slice(-1)]:'Daily',fmt(v)])))}
+function dailyMenu(){modal('Daily challenge','<p>Three courses, one clock. Failed attempts count. Difficulty is fixed to Cruel.</p>'+rows(daily.map((r,i)=>[i+1,roomTitle(r)]))+'<p>Today’s best · '+(db.daily?.day===day?fmt(db.daily.time):'—')+'</p>'+btn('Start daily',"start(daily[0],'daily')",true))}
+function records(){modal('Times & replay','<p>Watch your last attempt or check your best room times.</p>'+btn('Replay last attempt','replay()')+btn('Select room','choose()')+rows(Object.entries(db.times).reverse().slice(0,15).map(([k,v])=>[k.startsWith('p')?'Practice · '+villains[bossFor(parseInt(k.slice(1)))]:k.startsWith('r')?roomTitle(parseInt(k.slice(1)))+' · '+levels[+k.slice(-1)]:'Daily',fmt(v)])))}
 function replay(){if(!last?.path.length)return modal('No replay yet','Finish a section or take a fall.');film={...last,frame:0};box.close()}
 function stopFilm(){film=null;if(finish)modal('Replay complete',btn('Watch again','replay()'))}
-function card(){let a=document.createElement('canvas');a.width=1080;a.height=1920;let ctx=a.getContext('2d');ctx.fillStyle=ink;ctx.fillRect(0,0,1080,1920);ctx.imageSmoothingEnabled=false;ctx.drawImage($('logo'),90,180,900,156);ctx.drawImage($('screen'),0,490,1080,486);ctx.textAlign='center';[nameOf(idx),db.fails+' lifetime deaths',db.badges.length+' awards','“I had it under control.”'].forEach((s,i)=>{ctx.fillStyle=i===1?mint:'white';ctx.font='bold 52px monospace';ctx.fillText(s,540,1160+145*i,980)});let link=document.createElement('a');link.href=a.toDataURL();link.download='rage-report.png';link.click()}
+function card(){let a=document.createElement('canvas');a.width=1080;a.height=1920;let ctx=a.getContext('2d');ctx.fillStyle=ink;ctx.fillRect(0,0,1080,1920);ctx.imageSmoothingEnabled=false;ctx.drawImage($('logo'),90,180,900,156);ctx.drawImage($('screen'),0,490,1080,486);ctx.textAlign='center';[roomTitle(idx),db.fails+' lifetime deaths',db.badges.length+' awards','“I had it under control.”'].forEach((s,i)=>{ctx.fillStyle=i===1?mint:'white';ctx.font='bold 52px monospace';ctx.fillText(s,540,1160+145*i,980)});let link=document.createElement('a');link.href=a.toDataURL();link.download='rage-report.png';link.click()}
 function share(){
+ if(mode==='practice')return modal('Boss practice',btn('Save scorecard','card()')+btn('Other bosses','practice()'))
  let d=mode==='daily',score=d?(db.daily?.day===day?db.daily.time:0):db.times[id()]
- let code=(d?'D'+day:'R'+(idx+1)+'L'+difficulty())+'-'+(score||0),url=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+code:''
- let msg='The World’s Easiest Game · '+(d?'Daily':nameOf(idx))+' · '+(score?'Beat '+fmt(score):'Can you clear it?')+' '+(url||code)
+ let code=(d?'D'+day:'R'+(idx+1)+'L'+difficulty()+(difficulty()===3?'F'+(mode==='race'?challengeFocus:db.focus):''))+'-'+(score||0),url=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+code:''
+ let msg='The World’s Easiest Game · '+(d?'Daily':roomTitle(idx))+' · '+(score?'Beat '+fmt(score):'Can you clear it?')+' '+(url||code)
  modal('Challenge a friend','<p>Send this '+(url?'link':'code to someone with the game')+'.</p><input readonly id="msg"><p>'+btn('Share or copy','send()')+btn('Save scorecard','card()')+'</p><input id="code" placeholder="Enter a challenge code">'+btn('Load challenge','challenge($(&quot;code&quot;).value)'))
  $('msg').value=msg
 }
 async function send(){let text=$('msg').value;try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('msg').value='Copied!';setTimeout(()=>{if($('msg'))$('msg').value=text},1100)}catch{$('msg')?.select()}}
 function challenge(code){
- let m=code.trim().match(/([RD])(\d{1,6})(?:L([012]))?-(\d{1,9})$/i)
+ let m=code.trim().match(/([RD])(\d{1,6})(?:L([0123]))?(?:F(\d{1,2}))?-(\d{1,9})$/i)
  if(!m)return modal('Invalid challenge','Check the code.')
  let d=m[1].toUpperCase()==='D',r=+m[2]
  if(d?r!==day:r<1||r>ROOMS)return modal('Challenge unavailable','Check the code or daily date.')
- if(!d)raceDifficulty=Number(m[3]||0)
- start(d?daily[0]:r-1,d?'daily':'race');challengeTarget=+m[4]
+ if(!d){raceDifficulty=Number(m[3]||0);challengeFocus=Math.min(15,Number(m[4]||0))}
+ start(d?daily[0]:r-1,d?'daily':'race');challengeTarget=+m[5]
  $('line').textContent=challengeTarget?'Target · '+fmt(challengeTarget):'Your friend has a strange sense of humour.'
 }
-function input(key,v){if(box.open)return;if(film){if(v)stopFilm();return}if(dead)return;if(v){try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}started=true;if(key==='jump'&&!held.jump)buffer=7}held[key]=v}
+function input(key,v){if(showtime||box.open)return;if(film){if(v)stopFilm();return}if(dead)return;if(v){try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}started=true;if(key==='jump'&&!held.jump)buffer=7}held[key]=v}
 const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyW:'jump',ArrowUp:'jump'}
-onkeydown=e=>{if(box.open||e.repeat)return;if(film){stopFilm();return}if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='KeyR'&&!dead){started=true;fail('retry')};if(keys[e.code]){e.preventDefault();input(keys[e.code],true)}}
+onkeydown=e=>{if(showtime||box.open||e.repeat)return;if(film){stopFilm();return}if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='KeyR'&&!dead){started=true;fail('retry')};if(keys[e.code]){e.preventDefault();input(keys[e.code],true)}}
 onkeyup=e=>{if(keys[e.code])input(keys[e.code],false)}
 for(let el of document.querySelectorAll('[data-key]')){el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);input(el.dataset.key,true)};el.onlostpointercapture=()=>input(el.dataset.key,false)}
 onblur=()=>{held={};if(started&&!box.open&&!film)pause()}
-onpagehide=()=>{stopVoice();persist()}
+onpagehide=()=>{db.lastSeen=Date.now();stopVoice();persist()}
 let prev=0,acc=0
 function loop(now){acc+=Math.min(100,now-prev);prev=now
  while(acc>=1000/60){acc-=1000/60;if(!box.open&&!document.hidden){if(film){if(++film.frame>=film.path.length)stopFilm()}else step()}}
