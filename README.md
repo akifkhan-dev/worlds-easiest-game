@@ -1,7 +1,9 @@
 # The World's Easiest Game
 
-Open index.html in a modern browser or serve the directory with any static host. No build or dependencies. Run node smoke.cjs to simulate winning inputs on all twelve rooms.
+[Play in a browser](https://akifkhan-dev.github.io/worlds-easiest-game/)
 
-Move with A/D or arrow keys. Jump with Space, W or Up. Tap for a short hop. R resets the room. Escape pauses. Touch controls appear on small screens and touch devices.
+Pick a runner and difficulty. Move with A/D or the arrow keys. Hold Space, W or Up for a full jump, tap for a short hop. R retries the current checkpoint. Escape pauses. Touch buttons appear on small screens and touch devices.
 
-Times measure active simulation ticks at 60 Hz. Daily courses rotate at UTC midnight on reload. Daily attempts include time spent on failed runs. Friends can exchange challenge codes or hosted hash links. Times are self-reported. All records live in the player's browser. Replays capture the first 90 seconds of the most recent attempt. Optional narration uses the browser's speech service.
+Green flags save campaign progress on this browser. Each checkpoint reshuffles its traps when you fail. Daily challenges and shared races run separately. Difficulty changes restart the current section. Your best checkpoint ghosts, medals and stats stay on this device. The main campaign has multiple endings.
+
+Serve the repository as static files, keeping course.js and narrator.mp3 beside index.html. Run node smoke.cjs to check the course generator, simulation and campaign state. No install required. Daily scores and challenge codes use local, unverified times.

@@ -2,9 +2,12 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The World's Easiest Game</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#100f20;color:#fff6e7;font:700 14px monospace;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at center,#272043,transparent 75%)}main{width:min(960px,95vw,137vh);padding:16px 0}header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}button{color:inherit;cursor:pointer;background:#28243f;border:1px solid #494263;box-shadow:0 3px #090917;border-radius:7px;font:inherit;padding:10px 13px;touch-action:manipulation}button:hover,button:focus-visible{border-color:#65ffd1;color:#65ffd1}button:active{transform:translateY(2px)}#logo{width:300px;max-width:80vw;image-rendering:pixelated}section{background:#211e36;border:2px solid #46405f;border-radius:13px;overflow:hidden;box-shadow:0 14px 0 #0c0b19}nav{padding:14px 18px;font-size:15px}b,.green{color:#69fcd1}i{font-style:normal;color:#ff808b}small{color:#b4abc9;letter-spacing:1px}.fill{flex:1}#screen{width:100%;display:block;image-rendering:pixelated;touch-action:none}#bar{height:5px;background:#39324f}#progress{background:#69fcd1;height:100%;transition:width .3s}.talk{display:flex;align-items:center;padding:15px;gap:14px;min-height:85px}.face{background:#bb9aff;color:#1e1437;border-radius:9px;font:900 21px monospace;padding:11px 6px;box-shadow:0 4px #7852b2}.talk small{color:#c7a7ff;display:block;margin-bottom:5px}.talk span{font-size:16px;line-height:1.4}footer{margin-top:29px;color:#b8afce;font-size:13px}kbd{padding:4px 7px;background:#28243f;border-radius:4px;border:1px solid #494263;color:white}dialog{width:min(460px,94vw);background:#221e39;color:inherit;border:2px solid #63568a;border-radius:16px;padding:23px;max-height:89svh}dialog::backdrop{background:#080619cd}h2{margin:0 0 17px;color:#69fcd1}p{line-height:1.55}article{border-top:1px solid #443b61;padding:12px 0;display:flex;justify-content:space-between;gap:9px}article span{text-align:right;color:#cec4e3}dialog button{margin:5px 4px 5px 0}.primary{background:#69fcd1;color:#141129}.primary:hover{color:#30206a}#pad{display:none;touch-action:none;user-select:none}#pad button{touch-action:none;width:24%;height:62px;font-size:22px}#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#ffe37b;color:#151224;padding:12px;border-radius:8px;z-index:2}#toast:empty{display:none}input{width:100%;padding:10px;background:#100f20;color:white}
+*{box-sizing:border-box}body{margin:0;background:#100f20;color:#fff6e7;font:700 14px monospace;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at center,#272043,transparent 75%)}main{width:min(960px,95vw,137vh);padding:16px 0}header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}button{color:inherit;cursor:pointer;background:#28243f;border:1px solid #494263;box-shadow:0 3px #090917;border-radius:7px;font:inherit;padding:10px 13px;touch-action:manipulation}button:hover,button:focus-visible{border-color:#65ffd1;color:#65ffd1}button:active{transform:translateY(2px)}#logo{width:300px;max-width:80vw;image-rendering:pixelated}section{background:#211e36;border:2px solid #46405f;border-radius:13px;overflow:hidden;box-shadow:0 14px 0 #0c0b19}nav{padding:14px 18px;font-size:15px}b,.green{color:#69fcd1}i{font-style:normal;color:#ff808b}small{color:#b4abc9;letter-spacing:1px}.fill{flex:1}#screen{width:100%;display:block;image-rendering:pixelated;touch-action:none}#bar{height:5px;background:#39324f}#progress{background:#69fcd1;height:100%;transition:width .3s}.talk{display:flex;align-items:center;padding:15px;gap:14px;min-height:85px}.face{background:#bb9aff;color:#1e1437;border-radius:9px;font:900 21px monospace;padding:11px 6px;box-shadow:0 4px #7852b2}.talk small{color:#c7a7ff;display:block;margin-bottom:5px}.talk span{font-size:16px;line-height:1.4}footer{margin-top:29px;color:#b8afce;font-size:13px}kbd{padding:4px 7px;background:#28243f;border-radius:4px;border:1px solid #494263;color:white}dialog{width:min(550px,94vw);background:#221e39;color:inherit;border:2px solid #63568a;border-radius:16px;padding:23px;max-height:89svh}dialog::backdrop{background:#080619cd}h2{margin:0 0 17px;color:#69fcd1}p{line-height:1.55}article{border-top:1px solid #443b61;padding:12px 0;display:flex;justify-content:space-between;gap:9px}article span{text-align:right;color:#cec4e3}dialog button{margin:5px 4px 5px 0}.primary{background:#69fcd1;color:#141129}.primary:hover{color:#30206a}#pad{display:none;touch-action:none;user-select:none}#pad button{touch-action:none;width:24%;height:62px;font-size:22px}#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#ffe37b;color:#151224;padding:12px;border-radius:8px;z-index:2}#toast:empty{display:none}input{width:100%;padding:10px;background:#100f20;color:white}
 @media(pointer:coarse),(max-width:740px){#pad{display:flex;margin-top:26px}.keys{display:none}header{justify-content:center;gap:14px;margin-bottom:12px}button{font-size:12px;padding:9px}nav{font-size:12px;padding:10px 7px;gap:6px}.talk{padding:10px;gap:9px}.talk span{font-size:13px}.face{font-size:16px}.talk button{font-size:11px}footer{margin-top:16px}main{width:97vw}#logo{width:243px}}
 @media(max-height:520px) and (orientation:landscape){main{width:min(100vw,183vh);padding:0}header,footer,.talk .face,.talk small{display:none}.talk{min-height:0;padding:3px 10px}nav{padding:3px 10px}#pad{position:fixed;bottom:14%;left:2%;right:2%;opacity:.65}#pad button{width:12%;height:45px}#screen{height:calc(100svh - 92px);object-fit:contain}section{border:0}}
+
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pick canvas{display:block;margin:4px auto 9px;width:60px;image-rendering:pixelated}.pick button{margin:0;background:#16122c}.selected,.pick .selected{border-color:#69fcd1;color:#69fcd1;box-shadow:inset 0 0 0 1px #69fcd1;background:#18323b}dialog::backdrop{background:#100c24aa;backdrop-filter:blur(3px)}dialog h2{margin-bottom:7px}dialog p{color:#ded8ee}#bar{position:relative}#bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(16.6667% - 2px),#171327 calc(16.6667% - 2px) 16.6667%)}
+@media(max-width:560px){#nameplate{max-width:36%;font-size:10px}.pick canvas{width:44px}dialog{padding:14px}nav{font-size:11px}}
 </style>
 <main>
 <header><canvas id="logo" width="150" height="26" aria-label="The World's Easiest Game"></canvas><div class="row"><button onclick="dailyMenu()">☀ Daily</button><button onclick="stats()">▥ Rage stats</button><button onclick="awards()">★ Awards</button><button onclick="settings()" aria-label="Settings">⚙</button></div></header>
@@ -17,6 +20,7 @@
 <div class="row" id="pad"><button data-key="left">◀</button><button data-key="right">▶</button><div class="fill"></div><button data-key="jump" class="primary">↑</button></div>
 <footer><div class="keys"><kbd>←</kbd> <kbd>→</kbd> Move　 <kbd>Space</kbd> Jump　 <kbd>R</kbd> Retry　 <kbd>Esc</kbd> Pause</div><div class="fill"></div><button onclick="records()">◎ Race & replay</button><button onclick="share()">↗ Challenge</button></footer>
 </main><dialog id="box"></dialog><div id="toast"></div>
+<script src="course.js"></script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id),c=$('screen').getContext('2d'),box=$('box'),ink='#211933',mint='#6affce'
@@ -24,165 +28,293 @@ const font="A 0E11111F111111 B 1E11111E11111E C 0F10101010100F D 1E11111111111E 
 function letters(ctx,str,x,y,s,col){ctx.fillStyle=col;for(let a of str){let k=font.indexOf(a);if(k>=0)for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(font[k+1].slice(j*2,j*2+2),16)&16>>i)ctx.fillRect(x+i*s,y+j*s,s,s);x+=6*s}}
 const logo=$('logo').getContext('2d')
 letters(logo,"THE WORLD'S",0,0,1,'#fff7ea');letters(logo,'EASIEST',0,11,2,mint);letters(logo,'GAME',96,11,2,'#fff7ea')
-const rooms=[
-// title, narrator, platforms [x,width,top], spikes
-['A short walk','Walk right. I believe that’s within your skill set.',[[0,225,167],[267,213,167]],[]],
-['Personal space','The spikes are shy. Give them a little room.',[[0,480,167]],[184,331]],
-['Floor sample','We saved a fortune on structural support.',[[0,148,167],[148,81,167],[229,82,167],[311,169,167]],[354]],
-['Exit interview','The flag has requested a head start.',[[0,480,167]],[131,283]],
-['Low clearance','Try jumping with slightly less enthusiasm.',[[0,480,167]],[145,240,335]],
-['Opposite day','Right is a state of mind.',[[0,188,167],[234,246,167]],[311]],
-['Public transport','Your platform will arrive eventually.',[[0,119,167],[0,74,154],[357,123,167]],[]],
-['Jump scare','That middle platform takes instructions literally.',[[0,138,167],[180,90,144],[317,163,167]],[374]],
-['Terms apply','Please collect the key. Yes, there was a key.',[[0,208,167],[251,229,167]],[118,332]],
-['Red light','Move on green. On red, even gravity is suspicious.',[[0,480,167]],[155,321]],
-['Quality control','Our engineers have combined your least favourite features.',[[0,120,167],[163,89,146],[295,185,167]],[352]],
-['Final exam','This is the last flag. I signed the paperwork myself.',[[0,152,167],[197,94,151],[339,141,167]],[]]
-]
-const empty=()=>({fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,tries:0,stage:0,won:0,best:{},badges:[],sound:true,speech:false})
-let db=empty()
-try{Object.assign(db,JSON.parse(localStorage.easyV1||'{}'))}catch{}
-function save(){try{localStorage.easyV1=JSON.stringify(db)}catch{}}
-const day=Math.floor(Date.now()/86400000),daily=[(day*7+3)%12,(day*7+8)%12,(day*7+1)%12]
-let mode='story',idx=db.stage,leg=0,total=0,loss=0,p,t,platforms,spikes,goal,held={},buffer,started,dead,trace,ghost,last,film=null,key,turn,finish=false,runTime=0,toastTimer,ac
-const fmt=n=>(n/60).toFixed(2)+'s',id=()=>mode==='daily'?'d'+day+'-'+idx:'r'+idx
 function toast(s){$('toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2300)}
 function beep(hz,end,d=.1){if(!db.sound||!ac)return;let o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=hz;o.frequency.exponentialRampToValueAtTime(end,ac.currentTime+d);g.gain.setValueAtTime(.04,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-function say(s){$('line').textContent=s;if(db.speech&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=1.07;speechSynthesis.speak(u)}}
-function toggleVoice(){if(!window.speechSynthesis)return toast('Speech unavailable in this browser');db.speech=!db.speech;$('voice').textContent=db.speech?'Voice on':'Voice off';speechSynthesis.cancel();if(db.speech)say($('line').textContent);save()}
-$('voice').textContent=db.speech?'Voice on':'Voice off'
-const badges=[['Skill Issue','Fail the tutorial'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Die within 60 pixels of the goal'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Catch a runaway flag'],['Flawless Logic','Clear a room in under 3 seconds'],['One More Try','Fail 50 times'],['I Hate This Game','Beat the campaign'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Finish a daily run without dying'],['Déjà Vu','Beat your own room time'],['Read the Fine Print','Pick up the key']]
 function unlock(n){if(!db.badges.includes(n)){db.badges.push(n);toast('★ '+badges[n][0]);save()}}
-function reset(retry=false){
- p={x:30,y:153,vy:0,on:0,coy:5,face:1};t=buffer=dead=0;started=false;key=false;turn=false;goal=440;trace=[];held={};platforms=rooms[idx][2].map(a=>[...a]);spikes=[...rooms[idx][3]];ghost=db.best[id()]?.path
- $('level').textContent=mode==='daily'?'DAY '+(leg+1)+'/3':String(idx+1).padStart(2,'0')+' / 12'
- $('nameplate').textContent=rooms[idx][0];$('progress').style.width=((mode==='daily'?leg/3:idx/12)*100)+'%'
- if(!retry)say(rooms[idx][1])
+const lines=["Off you go. How hard can it be?","Oh, magnificent. Straight into it.","Gravity sends its regards.","That was the easy bit.","Well. You showed that spike.","Same plan again? Bold.","I blinked. Did we win?","Beautiful landing. Wrong planet.","I almost stood up for that.","You’ve got a real gift for this.","Take your time. I’m paid by the hour.","Oh, you survived. How inconvenient.","Right. Who left that door open?","Fine. You can have my job.","You’re free. Try not to trip.","You came back. Of course you did."]
+const cast=['Chip','Nova','Bolt','Iris','Moss','Glitch'],colors=['#ffe363','#ff7a91','#69fcd1','#cb9aff','#b7ef6a','#7acaff']
+const levels=['Cheeky','Cruel','Unhinged']
+let db={fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},ghosts:{},endings:[],seals:{}}
+try{
+ if(localStorage.easyV2)Object.assign(db,JSON.parse(localStorage.easyV2))
+ else if(localStorage.easyV1){let v=JSON.parse(localStorage.easyV1);for(let k of ['fails','jumps','falls','spikes','near','time','badges','sound','hide','won'])if(v[k]!=null)db[k]=v[k]}
+}catch{}
+let toastTimer,ac,storageError=false
+function save(){try{localStorage.easyV2=JSON.stringify(db)}catch{if(!storageError)toast('Storage unavailable. Keep this tab open.');storageError=true}}
+const day=Math.floor(Date.now()/86400000),daily=[0,1,2].map(i=>(day*37+i*103)%ROOMS)
+const badges=[['Skill Issue','Fail in the first room'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Fail near a checkpoint'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Touch a fake flag'],['Flawless Logic','Finish a clean room'],['One More Try','Fail 50 times'],['I Hate This Game','Reach an ending'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Clear a daily without dying'],['Déjà Vu','Beat a personal record'],['Read the Fine Print','Collect a gold seal']]
+let mode='story',idx=db.stage,leg=0,section=db.section,attempt=db.attempt,elapsed=db.elapsed,total=0,loss=0,p,t,traps,held={},buffer,started,dead,trace,ghost,last,film=null,finish=false,choosing=false,voiceIndex=10,clean=!elapsed,seal,gotSeal,draft=db.avatar,diff=db.diff,challengeTarget=0
+const narrator=new Audio('narrator.mp3')
+narrator.preload='auto'
+let speechStop
+function say(n){
+ voiceIndex=n;$('line').textContent=lines[n];narrator.pause();clearTimeout(speechStop)
+ if(!db.speech)return
+ narrator.currentTime=n*4+.06
+ narrator.play().then(()=>{if(voiceIndex===n)speechStop=setTimeout(()=>narrator.pause(),3690)}).catch(()=>{})
+}
+narrator.ontimeupdate=()=>{if(narrator.currentTime>voiceIndex*4+3.7)narrator.pause()}
+function voiceLabel(){$('voice').textContent=db.speech?'Voice on':'Voice off'}
+function toggleVoice(){db.speech=!db.speech;voiceLabel();say(voiceIndex);save()}
+const fmt=n=>n>=3600?Math.floor(n/3600)+'m '+((n%3600)/60).toFixed(1)+'s':(n/60).toFixed(2)+'s'
+let raceDifficulty=0
+const difficulty=()=>mode==='daily'?1:mode==='race'?raceDifficulty:db.diff
+const id=()=>mode==='daily'?'d'+day+'-'+leg:'r'+idx+'L'+difficulty()
+function persist(){
+ if(mode==='story'&&idx===db.stage&&!finish)Object.assign(db,{section,attempt,elapsed})
+ save()
+}
+function reset(){
+ t=buffer=dead=0;p={x:30,y:153,vy:0,coy:5,face:1};started=false;held={};trace=[]
+ traps=course(idx,section,attempt,difficulty())
+ seal=traps[4].x+99;gotSeal=false
+ ghost=db.ghosts[id()+'s'+section]
+ $('level').textContent=mode==='daily'?'Daily '+(leg+1):'Room '+(idx+1)
+ $('nameplate').textContent=nameOf(idx)
 }
 function fail(reason){
- dead=23;db.fails++;loss++;if(reason==='fall')db.falls++;if(reason==='spike')db.spikes++
- let near=Math.abs(p.x-goal)<60;if(near)db.near++
+ if(dead||finish)return
+ dead=23;db.fails++;loss++;clean=false
+ let near=p.x>SPAN-226
+ if(near)db.near++
+ if(reason==='fall')db.falls++
+ if(reason==='spike')db.spikes++
  if(idx===0)unlock(0);if(db.falls>=10)unlock(1);if(near)unlock(2);if(db.spikes>=10)unlock(3);if(db.fails>=50)unlock(6)
- let pool={fall:['The floor was right there. On both sides.','Gravity sends its regards.','You found the basement.','Try jumping before the hole.'],spike:['Point taken?','They’re decorative. Mostly.','You’ve made a very sharp observation.'],roof:['Tap jump. You’re holding a grudge.','The ceiling would like some space.'],light:['That was red. A bold interpretation.','Stop before the light changes.'],retry:['A strategic surrender.','Excellent use of the reset button.']}[reason]
- say(near?'So close. I almost stood up.':pool[db.fails%pool.length]);beep(240,39,.28);last={idx,path:trace,reason};save()
+ let pool=reason==='fall'?[2,7,6]:reason==='retry'?[5,9,10]:reason==='spike'?[4,1,5,9]:[1,3,5,6,9]
+ say(near?8:pool[(db.fails+section)%pool.length]);beep(240,39,.28)
+ last={path:trace,traps,idx,section,seal,avatar:db.avatar};attempt++;persist()
 }
-function win(){
- let old=db.best[id()];if(old&&t<old.t)unlock(10)
- if(!old||t<old.t)db.best[id()]={t,path:trace.length===t?trace:null}
- if(idx===3)unlock(4);if(t<180)unlock(5)
- beep(430,1450,.28);last={idx,path:trace,reason:'clear'};finish=true
- let end=mode==='daily'?leg===2:idx===11
- if(mode==='story'){db.stage=Math.max(db.stage,Math.min(11,idx+1));if(end){db.won++;unlock(7)}}
- if(mode==='daily'&&end){unlock(8);if(!loss)unlock(9);if(!db.daily||db.daily.day!==day||db.daily.time>total)db.daily={day,time:total,loss}}
- save();say(end?'You won. I’ll have the difficulty investigated.':['Beginner’s luck. Again.','I’ll let the flag know.','A triumph for the arrow keys.'][idx%3])
- modal(end?'You actually did it.':'Room cleared!', '<p>'+rooms[idx][0]+' · '+fmt(t)+(old&&old.t<=t?'':' · Personal best')+'</p><p>'+ (mode==='daily'?'Daily':'Session')+' · '+fmt(total)+' · '+loss+' deaths</p><p>'+ $('line').textContent+'</p>'+btn(end?'Play again':'Next room','advance()',true)+btn('Challenge','share()')+btn('Replay','replay()')+btn('Rooms','choose()'))
-}
-function advance(){finish=false;if(mode==='daily'){if(++leg===3)leg=total=loss=0;idx=daily[leg]}else{idx=(idx+1)%12;if(!idx)total=loss=0}box.close();reset()}
 function step(){
- if(dead){if(--dead===0)reset(true);return}
+ if(dead){if(--dead===0)reset();return}
  if(!started)return
- t++;db.time++;total++;let dir=(held.right?1:0)-(held.left?1:0)
- if(idx===5&&p.x>=140&&!turn){turn=true;say('Controls reversed. You’re welcome.')}
- if(idx===5&&turn)dir=-dir
- if(idx===6){let a=platforms[1],x=201-95*Math.cos(t*.032);if(p.on===1)p.x+=x-a[0];a[0]=x}
- if(idx===2||idx===10)for(let a of platforms.slice(1,idx===2?3:2)){if(a[3]&&t-a[3]>17)a[2]+=4}
- if(idx===7&&p.jumped)platforms[1][2]=144-15*Math.max(0,Math.sin((t-p.jumped)*.09))
- if(buffer&&p.coy){p.vy=-6.2;p.on=-1;p.coy=buffer=0;p.jumped=t;db.jumps++;beep(230,670)}
+ t++;db.time++;total++;elapsed++
+ const dir=Number(!!held.right)-Number(!!held.left)
+ if(buffer&&p.coy){p.vy=-6.2;p.coy=buffer=0;db.jumps++;beep(230,670)}
  if(buffer)buffer--
  if(!held.jump&&p.vy< -3.65)p.vy=-3.65
  if(dir)p.face=dir
- p.x=Math.max(0,Math.min(466,p.x+dir*2.35))
- let bottom=p.y+14;p.vy+=.32;p.y+=p.vy;p.on=-1
- platforms.forEach(([x,w,y],i)=>{if(p.x+12>x&&p.x+2<x+w&&bottom<=y+.01&&p.y+14>=y&&p.vy>=0){p.y=y-14;p.on=i;p.vy=0;p.coy=6;platforms[i][3]??=t}})
- if(p.on<0&&p.coy)p.coy--
- if(idx===1||idx===10)spikes[0]=rooms[idx][3][0]+Math.sin(t*.055)*17
- if((idx===3||idx===11)&&!turn&&p.x>397){goal=35;turn=true;say('The flag remembered an appointment.')}
- if(idx===8&&p.x>396&&!key){key=true;unlock(11);say('Fine. I’ll put the key at the start.')}
- if(idx===8&&key===true&&p.x<52){key=2;say('Now do it again. With dignity.')}
- if(trace.length<5400)trace.push([Math.round(p.x),Math.round(p.y),Math.round(goal),Math.round(platforms[1]?.[0]||0),Math.round(platforms[1]?.[2]||0),Math.round(platforms[2]?.[2]||0),Math.round(spikes[0]||0),p.face,key])
- if(p.y>219)return fail('fall')
- if(idx===4&&p.x>85&&p.x<371&&p.y<115)return fail('roof')
- if(idx===9&&t%180>=125&&(dir||p.on<0))return fail('light')
- if(spikes.some(x=>p.x+11>x+2&&p.x+3<x+14&&p.y+14>155&&p.y<167))return fail('spike')
- if(Math.abs(p.x+7-goal)<13&&p.y+14>121&&p.y<168&&(idx!==8||key===2))win()
+ p.x=Math.max(7,p.x+dir*SPEED)
+ let bottom=p.y+14;p.vy+=.32;p.y+=p.vy
+ let pit=false,hit=null
+ for(let a of traps){
+  if(a.trigger===null&&dir>0&&(p.x>=a.x-113||a===traps[0]))a.trigger=t
+  let b=shape(a,t)
+  if(b.style==='pit'&&b.active&&Math.abs(p.x-b.x)<b.w/2-3)pit=true
+  if(collision(p.x,p.y,b))hit=a
+ }
+ if(!pit&&bottom<=167&&p.y>=153&&p.vy>=0){p.y=153;p.vy=0;p.coy=6}
+ else if(p.coy)p.coy--
+ if(!gotSeal&&Math.abs(p.x-seal)<10&&p.y<119){gotSeal=true;beep(680,1300);if(mode==='story'){db.seals[idx]=1;unlock(11);save()}}
+ if(trace.length<5400)trace.push([Math.round(p.x),Math.round(p.y),p.face,gotSeal])
+ if(p.y>214)return fail('fall')
+ if(hit){if(hit.kind===8)unlock(4);return fail([0,1,4,7,11,15].includes(hit.kind)?'spike':'trap')}
+ if(p.x>=SPAN+30)checkpoint()
+}
+function checkpoint(){
+ last={path:trace,traps,idx,section,seal,avatar:db.avatar}
+ let g=id()+'s'+section
+ if(trace.length===t&&(!ghost||t<ghost.length)){
+  db.ghosts[g]=trace
+  while(Object.keys(db.ghosts).length>24)delete db.ghosts[Object.keys(db.ghosts)[0]]
+ }
+ beep(440,1200,.24)
+ if(++section<SECTIONS){
+  attempt=0;let carry=held;reset();held=carry;started=!!held.right
+  toast((mode==='story'&&idx===db.stage?'Checkpoint saved':'Checkpoint')+' · '+fmt(elapsed));persist();return
+ }
+ section--;finish=true;let old=db.times[id()]
+ if(old&&elapsed<old)unlock(10)
+ if(!old||elapsed<old)db.times[id()]=elapsed
+ if(clean)unlock(5)
+ if(mode==='story'&&idx===db.stage&&idx<ROOMS-1)Object.assign(db,{stage:idx+1,section:0,elapsed:0,attempt:0})
+ if(mode==='daily'&&leg===2){unlock(8);if(!loss)unlock(9);if(db.daily?.day!==day||db.daily.time>total)db.daily={day,time:total}}
+ save()
+ if(mode==='story'&&idx===ROOMS-1)return finale()
+ say([3,8,12,9][idx%4])
+ const score=mode==='daily'?total:elapsed
+ modal(mode==='daily'&&leg===2?'Daily complete':'Room cleared','<p>'+nameOf(idx)+' · '+fmt(score)+' · '+loss+' deaths this session</p><p>'+lines[voiceIndex]+'</p>'+(challengeTarget?'<p>'+((score<challengeTarget)?'Target beaten!':'Target · '+fmt(challengeTarget))+'</p>':'')+btn('Challenge','share()')+btn('Replay','replay()')+btn('Rooms','choose()'))
+}
+let decision=false
+function finale(){
+ decision=true;say(12)
+ modal('The recording booth','<p>The door is open. On the desk sits a microphone. A red cable runs from it to every trap you’ve survived.</p>'+btn('Walk out','ending(0)')+btn('Take the microphone','ending(1)')+(Object.keys(db.seals).length>=10?btn('Spend ten seals · cut the cable','ending(2)',true):'<p>The cable cutter takes ten gold seals.</p>'))
+}
+function ending(n){
+ decision=false;db.won++;if(!db.endings.includes(n))db.endings.push(n)
+ if(n===2)for(let k of Object.keys(db.seals).slice(0,10))delete db.seals[k]
+ db.section=db.elapsed=db.attempt=0;unlock(7);save();say([14,13,15][n])
+ modal(['Daylight','The new voice','Dead air'][n],'<p>'+['The door clicks shut. For once, the ground stays exactly where you left it.','A yellow square appears on the monitor. It looks terrified. You lean into the microphone and promise an easy walk.','Every spike folds into the floor. The next runner strolls past your booth in perfect silence.'][n]+'</p><p>'+lines[voiceIndex]+'</p>'+btn('Revisit the last room','start(idx)')+btn('Save scorecard','card()'))
+}
+function advance(){
+ if(mode==='daily'&&leg<2){leg++;idx=daily[leg];attempt=section=elapsed=0;finish=false;clean=true;box.close();reset();return}
+ if(mode!=='story'||idx===ROOMS-1)return start(idx===ROOMS-1&&mode==='story'?0:db.stage)
+ start(idx+1)
 }
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
-function sky(now){
- let grad=c.createLinearGradient(0,0,0,175);['#795cca','#ed8ba9','#ffbb83','#ffe1a2'].forEach((v,i)=>grad.addColorStop(i/3,v));rect(0,0,480,216,grad)
+function sky(now,theme,scroll){
+ let grad=c.createLinearGradient(0,0,0,175);palettes[theme%6].forEach((v,i)=>grad.addColorStop(i/3,v));rect(0,0,480,216,grad)
  for(let j=0;j<34;j++){let x=j*173%480,y=j*j*11%68;rect(x,y,1,1,'#ffebd4');if(j%6===2){rect(x-1,y,3,1,'white');rect(x,y-1,1,3,'white')}}
  for(let y=-36;y<=36;y+=2){let w=Math.round(Math.sqrt(1296-y*y));if(y<12||y%6)rect(337-w,80+y,2*w,2,'#fff2bb')}
  for(let j=0;j<7;j++){let x=(j*173+now*.004)%620-110,y=23+j*37%66;for(let [a,b,w] of [[0,0,86],[10,-4,55],[25,-9,31],[32,-12,15],[70,-3,9]])rect(x+a,y+b,w,5,'#ffcfbc99')}
  for(let l=0;l<3;l++)for(let x=0;x<480;x+=2){
- let h=Math.round(109+28*l+Math.sin(x*.041+l*5)*13+Math.cos(x*.017+l)*18+Math.sin(x*.135)*2)
+ let h=Math.round(109+28*l+Math.sin((x+scroll*.16)*.041+l*5)*13+Math.cos((x+scroll*.19)*.017+l)*18+Math.sin(x*.135)*2)
  rect(x,h,2,216-h,['#be77a2','#835e9e','#493f78'][l])
- if(l&&x%8===0){let size=5+(x*37%17);for(let k=0;k<size;k++)rect(x-(k>>2),h-size+k,(k>>2)*2+1,2,l===1?'#835e9e':'#493f78')}
+ if(theme%3===0&&l&&x%8===0){let size=5+(x*37%17);for(let k=0;k<size;k++)rect(x-(k>>2),h-size+k,(k>>2)*2+1,2,l===1?'#835e9e':'#493f78')}
+ }
+ if(theme%3===1){
+  for(let i=0;i<24;i++){
+   let x=i*24-(scroll*.25)%24,h=85+((i+Math.floor(scroll/96))*53%63)
+   rect(x,h,21,125,'#343563');rect(x+4,h-6,12,6,'#343563')
+   for(let j=0;j<6;j++)for(let k=0;k<3;k++)if((i+j*5+k)%3)rect(x+3+k*6,h+5+j*9,3,4,k===1?'#83d9ef':'#ffcc9e')
+  }
+ }
+ if(theme%3===2)for(let i=0;i<70;i++){
+  let x=(i*141+now*.012)%490,y=(i*53+now*.021)%170
+  rect(x,y,2,2,'#fff9ceaa')
  }
  for(let i=0;i<5;i++){let x=222+i*9,y=55+Math.round(Math.sin(i*1.6)*6);rect(x,y,2,1,ink);rect(x-2,y-1,2,1,ink);rect(x+2,y-1,2,1,ink)}
 }
 function block([x,w,y]){
  rect(x,y,w,80,ink);rect(x+1,y+7,w-2,70,'#342653')
- for(let dx=4;dx<w-9;dx+=11){let z=(dx*17)%29;rect(x+dx,y+11+z,8,5,'#493366');rect(x+dx+2,y+11+z,6,1,'#61447d');rect(x+dx,y+17+z,4,2,ink);rect(x+dx,y+7,6,dx%7,'#277574')}
+ for(let dx=4;dx<w-9;dx+=11){let z=((dx+x)*17)%29;rect(x+dx,y+11+z,8,5,'#493366');rect(x+dx+2,y+11+z,6,1,'#61447d');rect(x+dx,y+17+z,4,2,ink);rect(x+dx,y+7,6,dx%7,'#277574')}
  rect(x,y,w,7,'#278679');rect(x,y,w,4,'#57d99b');rect(x,y,w,2,'#b2ffb3')
  for(let dx=7;dx<w-8;dx+=17){rect(x+dx,y-2,2,2,'#58c88c');rect(x+dx+3,y-3,1,3,'#58c88c');if(dx%3===1){rect(x+dx+4,y-5,3,3,'#fff5d7');rect(x+dx+5,y-4,1,1,'#ffc243')}}
 }
-function actor(x,y,d,tick){
- rect(x,y,14,14,ink);rect(x+1,y+1,12,11,'#ffad37');rect(x+1,y+1,12,9,'#ffe363');rect(x+2,y+1,10,1,'#fff9af')
- let a=x+(d>0?5:2);rect(a,y+4,2,4,ink);rect(a+5,y+4,2,4,ink);rect(a+2,y+9,3,1,ink)
- rect(x+3,y+13,8,1,'#42304f');rect(x+(tick%12<6?1:10),y+13,3,2,ink)
-}
 function spike(x,y,flip=false){for(let i=0;i<16;i++){let w=(i>>1)+1;rect(x+8-w,y+(flip?15-i:i),2*w,1,ink);if(i>3)rect(x+9-w,y+(flip?15-i:i),w,1,'#ff697b')}}
+const palettes=[['#795cca','#ed8ba9','#ffbb83','#ffe1a2'],['#16448d','#428ec9','#84def2','#e0ffff'],['#36135c','#9733b7','#ff86ca','#ffbfce'],['#491b52','#bf4161','#f68455','#ffce72'],['#103954','#17788b','#5ae4d3','#f5efb1'],['#13142f','#33296b','#636cc1','#95d1fd']]
+function sprite(ctx,x,y,d,tick,v){
+ let r=(a,b,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x+a,y+b,w,h)}
+ r(0,0,14,14,ink);r(1,1,12,11,colors[v]);r(2,1,10,1,'#ffffff99')
+ if(v===1){r(1,-4,3,5,ink);r(10,-4,3,5,ink);r(2,-3,1,4,colors[v]);r(11,-3,1,4,colors[v])}
+ if(v===2){r(6,-4,2,5,ink);r(5,-6,4,4,'#ff7e70');r(1,3,12,6,ink)}
+ if(v===3){r(-2,0,18,2,ink);r(2,-4,10,5,ink);r(2,-1,10,1,colors[3])}
+ if(v===4){r(6,-4,2,5,ink);r(1,-6,5,3,colors[4]);r(8,-5,5,3,'#53c861')}
+ if(v===5){r(-2,3,18,5,ink);r(-2,4,3,3,'#f28cff');r(13,4,3,3,'#f28cff')}
+ let a=d>0?5:2,e=v===2||v===5?'white':ink
+ r(a,4,2,4,e);r(a+5,4,2,4,e);r(a+2,9,3,1,ink);r(3,13,8,1,'#42304f');r(tick%12<6?1:10,13,3,2,ink)
+}
+function flag(x,bait){
+ rect(x-2,116,4,51,ink);rect(x-1,117,1,50,'white');rect(x-3,114,6,5,ink);rect(x-2,115,4,3,'#ffdf6e')
+ for(let i=0;i<18;i++){let w=26-Math.abs(9-i);rect(x+2,120+i,w,1,ink);if(i&&i<17)rect(x+2,120+i,w-2,1,bait?'#ff486b':mint)}
+}
+function hazard(a,b,frame){
+ let x=b.x-b.w/2,y=b.y
+ if(b.style==='pit'){if(!b.active){rect(x,167,b.w,2,'#ecc582');for(let i=0;i<5;i++)rect(x+i*7,170,3,3,ink)}return}
+ if(b.style==='bait'){flag(b.x,true);rect(x,y,b.w,22,ink);rect(x+3,y+5,10,3,'#ff5575');return}
+ if(b.style==='beam'){
+  rect(x-2,162,b.w+4,5,ink);rect(x,163,b.w,2,b.warn?'gold':b.active?'#ff3056':mint)
+  if(b.active){rect(x,y,b.w,b.h,'#ff2855');rect(x+2,y,b.w-4,b.h,'#ffdfea')}
+  else for(let i=0;i<100;i+=9)rect(b.x,y+i,1,4,b.warn?'gold':mint)
+  return
+ }
+ if(b.style==='saw'){
+  for(let i=0;i<8;i++){let ang=frame*.1+i*.7854;rect(b.x+8*Math.cos(ang)-2,y+6+8*Math.sin(ang),4,4,ink)}
+  rect(x+1,y+1,14,14,'#ff5375');rect(x+5,y+5,6,6,ink);return
+ }
+ if(b.style==='roof'||b.style==='press'||b.style==='wall'){
+  rect(x,y,b.w,b.h,ink);rect(x+2,y+2,b.w-4,b.h-4,'#58446b')
+  for(let i=0;i<b.w-5;i+=7)rect(x+i+3,y+(y?4:b.h-8),4,5,'#ff747e')
+  return
+ }
+ if(!b.active){rect(x,165,b.w,2,b.warn?'gold':'#a54159');return}
+ if(b.h>16){rect(x,y+13,b.w,b.h-13,ink);rect(x+2,y+14,b.w-4,b.h-14,'#dc4167')}
+ for(let i=0;i<Math.ceil(b.w/16);i++)spike(x+i*(b.w-16)/Math.max(1,Math.ceil(b.w/16)-1),y)
+}
 function draw(now){
- sky(now)
- let f=film?.path[film.frame],n=f?film.idx:idx,a=f?rooms[n][2].map(v=>[...v]):platforms,s=f?[...rooms[n][3]]:spikes,g=f?f[2]:goal,k=f?f[8]:key,j=f?film.frame+1:t
- if(f){if(a[1]){a[1][0]=f[3];a[1][2]=f[4]}if(a[2])a[2][2]=f[5];if(s.length)s[0]=f[6]}
- a.forEach(block);s.forEach(x=>spike(x,151))
- if(n===4){rect(96,0,272,99,ink);for(let x=96;x<368;x+=16)spike(x,99,true)}
- if(n===9){rect(219,22,42,25,ink);rect(223,26,34,17,j%180>=125?'#ff4965':j%180>94?'#ffbe49':mint)}
- if(n===8&&k===true){rect(32,142,16,3,'gold');rect(32,139,7,8,'gold');rect(45,143,3,5,'gold')}
- rect(g-2,116,4,51,ink);rect(g-1,117,1,50,'white');rect(g-3,114,6,5,ink);rect(g-2,115,4,3,'#ffdf6e')
- for(let i=0;i<18;i++){let w=26-Math.abs(9-i);rect(g+2,120+i,w,1,ink);if(i&&i<17)rect(g+2,120+i,w-2,1,n===8&&k!==2?'#74748c':'#ff486b')}
- rect(g+3,121,16,2,'#ffa0a1')
- if(!f&&ghost?.[t]&&!db.hide){c.globalAlpha=.38;actor(...ghost[t].slice(0,2),ghost[t][7],t);c.globalAlpha=1}
- if(dead&&!f){for(let i=0;i<14;i++){let r=(23-dead)*1.35;rect(p.x+7+Math.cos(i*3)*r,Math.min(199,p.y)+Math.sin(i*3)*r,3,3,'#ffe05a')}}
- else actor(f?f[0]:p.x,f?f[1]:p.y,f?f[7]:p.face,j)
- if(!started&&!f){let y=136+Math.round(2*Math.sin(now*.005));for(let i=0;i<4;i++)rect(33+i,y+i,8-i*2,1,ink);letters(c,'YOU',29,y-10,1,ink)}
- if(f){rect(8,8,95,15,ink);letters(c,'REPLAY   ESC',13,12,1,mint)}
- $('clock').textContent=fmt(mode==='daily'?total:t);$('deaths').textContent='☠ '+loss
+ const f=film?.path[film.frame],n=film?film.idx:idx,frame=film?film.frame+1:t
+ const [x,y,d,got]=f||[p.x,p.y,p.face,gotSeal],cam=Math.max(0,Math.min(SPAN-380,x-112)),theme=Math.floor(n/10)%12
+ sky(now,theme,cam)
+ const inverted=n>2&&(n*7+(film?film.section:section))%9===4
+ if(inverted){c.save();c.translate(0,216);c.scale(1,-1)}
+ c.save();c.translate(-Math.floor(cam),0)
+ let boxes=(film?film.traps:traps).filter(a=>a.x>cam-90&&a.x<cam+560).map(a=>[a,shape({...a,trigger:a.trigger>frame?null:a.trigger},frame)])
+ let left=Math.floor(cam/561)*561
+ for(let [,b] of boxes)if(b.active&&b.style==='pit'){
+  let r=b.x-b.w/2;if(r>left)block([left,r-left,167]);left=Math.max(left,r+b.w)
+ }
+ if(left<cam+482)block([left,cam+482-left,167])
+ for(let [a,b] of boxes)hazard(a,b,frame)
+ if(!got){let sx=film?film.seal:seal;rect(sx-5,107,10,12,ink);rect(sx-4,108,8,10,'gold');rect(sx-2,109,2,7,'white')}
+ flag(SPAN+30,false)
+ if(!film&&ghost?.[t]&&!db.hide){let g=ghost[t];c.globalAlpha=.35;sprite(c,g[0]-7,g[1],g[2],t,db.avatar);c.globalAlpha=1}
+ if(dead&&!film){for(let i=0;i<14;i++){let r=(23-dead)*1.35;rect(x+Math.cos(i*3)*r,Math.min(199,y)+Math.sin(i*3)*r,3,3,colors[db.avatar])}}
+ else sprite(c,Math.round(x)-7,Math.round(y),d,frame,film?film.avatar:db.avatar)
+ if(!started&&!film)letters(c,'YOU',22,128,1,'white')
+ c.restore()
+ if(inverted)c.restore()
+ if(film){rect(8,8,95,15,ink);letters(c,'REPLAY   ESC',13,12,1,mint)}
+ $('clock').textContent=fmt(mode==='daily'?total:elapsed);$('deaths').textContent='☠ '+loss
+ $('progress').style.width=100*((film?film.section:section)+Math.max(0,x-30)/SPAN)/SECTIONS+'%'
 }
 function btn(label,fn,primary=false){return '<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>'}
-function modal(title,html){held={};box.innerHTML='<h2>'+title+'</h2>'+html+'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>';box.showModal();save()}
-box.oncancel=e=>{if(finish)e.preventDefault()}
+function modal(title,html){
+ held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
+ if(!box.open)box.showModal();box.scrollTop=0;save()
+}
+box.oncancel=e=>{if(finish||choosing||decision)e.preventDefault()}
+function picker(){
+ choosing=true
+ modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
+ cast.forEach((_,i)=>sprite($('av'+i).getContext('2d'),5,8,1,0,i))
+}
+let boot=true
+function enterGame(){
+ choosing=false;db.avatar=draft;box.close();if(!boot&&db.diff!==diff)changeDifficulty(diff);db.diff=diff;save()
+ if(boot&&location.hash){boot=false;challenge(location.hash.slice(1));return}
+ else if(boot)start(db.stage)
+ boot=false;say(db.time?15:10)
+}
 function rows(items){return items.map(([a,b])=>'<article>'+a+'<span>'+b+'</span></article>').join('')}
-function pause(){modal('Take your time.',btn('Resume','box.close()',true)+btn('Rooms','choose()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Race & replay','records()')+btn('Challenge','share()')+'<p>Move with A/D or arrows. Tap jump for a short hop, hold for height. R retries the room. The timer starts when you move.</p>')}
-function stats(){modal('Rage stats',rows([['Total deaths',db.fails],['Falls',db.falls],['Spike hugs',db.spikes],['Near misses',db.near],['Jumps',db.jumps],['Time donated',Math.floor(db.time/3600)+'m '+Math.floor(db.time/60%60)+'s'],['Campaign finishes',db.won],['Awards',db.badges.length+'/'+badges.length]])+btn('Save scorecard','card()'))}
+function pause(){modal('Take your time.',btn('Resume','box.close()',true)+btn('Rooms','choose()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Race & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
+function stats(){modal('Rage stats',rows([['Total deaths',db.fails],['Falls',db.falls],['Spike hugs',db.spikes],['Near misses',db.near],['Jumps',db.jumps],['Time donated',Math.floor(db.time/216000)+'h '+Math.floor(db.time/3600%60)+'m'],['Endings found',db.endings.length],['Gold seals',Object.keys(db.seals).length],['Awards',db.badges.length+'/'+badges.length]])+btn('Save scorecard','card()'))}
 function awards(){modal('Awards · '+db.badges.length+'/'+badges.length,rows(badges.map(([a,b],i)=>[db.badges.includes(i)?'<b>★ '+a+'</b>':'☆ '+a,b])))}
-function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Ghost '+(db.hide?'off':'on'),'db.hide=!db.hide;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+'<p>Progress, awards and records are saved in this browser when storage is available.</p>')}
-function choose(){modal('Select a room',rooms.map(([a],i)=>i<=db.stage?btn((i+1)+' '+a,'start('+i+')'):'').join('')+'<p>Clear rooms to unlock more.</p>')}
-function start(i,d=false){mode=d?'daily':'story';leg=total=loss=0;idx=i;finish=false;box.close();reset()}
-function dailyMenu(){modal('Daily challenge', '<p>Three rooms, one clock. Everyone gets the same course each UTC day. Failed attempts count toward your time.</p>'+rows(daily.map((r,i)=>[i+1,rooms[r][0]]))+'<p>Today’s best · '+(db.daily?.day===day?fmt(db.daily.time):'—')+'</p>'+btn('Start daily','start(daily[0],true)',true))}
-function records(){modal('Race & replay','<p>Race your fastest clear in each room. The translucent runner is your personal best.</p>'+btn('Replay last attempt','replay()')+btn('Select room','choose()')+rows(rooms.map(([a],i)=>[a,db.best['r'+i]?fmt(db.best['r'+i].t):'—'])))}
-function replay(){if(!last?.path.length)return modal('No replay yet','<p>Finish a room or take a fall first.</p>');film={...last,frame:0};box.close()}
+function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Ghost '+(db.hide?'off':'on'),'db.hide=!db.hide;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+(mode==='story'?btn('Change avatar','picker()'):'')+levels.map((v,i)=>btn(v,'changeDifficulty('+i+')',i===db.diff)).join('')+'<p>Changing difficulty restarts the current section. Daily runs use Cruel. Saves stay in this browser.</p>')}
+function changeDifficulty(i){
+ if(mode!=='story')return modal('Fixed difficulty','Return to the campaign to change difficulty.')
+ db.diff=diff=i;attempt++;clean=false;reset();persist();box.close()
+}
+function choose(page=Math.floor(db.stage/12)){
+ let html=btn('Resume campaign','start(db.stage)',true)+'<p>Unlocked rooms</p>'
+ for(let i=page*12;i<=Math.min(db.stage,page*12+11);i++)html+=btn((i+1)+' '+nameOf(i)+(db.seals[i]?' ★':''),'start('+i+')')
+ modal('Rooms',html+'<div>'+(page?btn('Earlier','choose('+(page-1)+')'):'')+(page*12+12<=db.stage?btn('Later','choose('+(page+1)+')'):'')+'</div>')
+}
+function start(i,m='story'){
+ mode=m;leg=total=loss=0;idx=i;finish=decision=false;challengeTarget=0
+ let resume=m==='story'&&idx===db.stage
+ section=resume?db.section:0;elapsed=resume?db.elapsed:0;attempt=resume?db.attempt:0;clean=!attempt&&!elapsed
+ box.close();reset()
+}
+function dailyMenu(){modal('Daily challenge','<p>Three courses, one clock. Failed attempts count. Difficulty is fixed to Cruel.</p>'+rows(daily.map((r,i)=>[i+1,nameOf(r)]))+'<p>Today’s best · '+(db.daily?.day===day?fmt(db.daily.time):'—')+'</p>'+btn('Start daily',"start(daily[0],'daily')",true))}
+function records(){modal('Race & replay','<p>Race your fastest checkpoint ghost. The last 24 checkpoint records are kept on this device.</p>'+btn('Replay last attempt','replay()')+btn('Select room','choose()')+rows(Object.entries(db.times).reverse().slice(0,15).map(([k,v])=>[k.startsWith('r')?nameOf(parseInt(k.slice(1)))+' · '+levels[+k.slice(-1)]:'Daily',fmt(v)])))}
+function replay(){if(!last?.path.length)return modal('No replay yet','Finish a section or take a fall.');film={...last,frame:0};box.close()}
 function stopFilm(){film=null;if(finish)modal('Replay complete',btn('Watch again','replay()'))}
-function card(){let a=document.createElement('canvas');a.width=1080;a.height=1920;let ctx=a.getContext('2d');ctx.fillStyle=ink;ctx.fillRect(0,0,1080,1920);ctx.imageSmoothingEnabled=false;ctx.drawImage($('logo'),90,180,900,156);ctx.drawImage($('screen'),0,490,1080,486);ctx.textAlign='center';[rooms[idx][0],db.fails+' lifetime deaths',db.badges.length+' awards','“I had it under control.”'].forEach((s,i)=>{ctx.fillStyle=i===1?mint:'white';ctx.font='bold 52px monospace';ctx.fillText(s,540,1160+145*i,980)});let link=document.createElement('a');link.href=a.toDataURL();link.download='rage-report.png';link.click()}
+function card(){let a=document.createElement('canvas');a.width=1080;a.height=1920;let ctx=a.getContext('2d');ctx.fillStyle=ink;ctx.fillRect(0,0,1080,1920);ctx.imageSmoothingEnabled=false;ctx.drawImage($('logo'),90,180,900,156);ctx.drawImage($('screen'),0,490,1080,486);ctx.textAlign='center';[nameOf(idx),db.fails+' lifetime deaths',db.badges.length+' awards','“I had it under control.”'].forEach((s,i)=>{ctx.fillStyle=i===1?mint:'white';ctx.font='bold 52px monospace';ctx.fillText(s,540,1160+145*i,980)});let link=document.createElement('a');link.href=a.toDataURL();link.download='rage-report.png';link.click()}
 function share(){
- let d=mode==='daily',score=d?(db.daily?.day===day?db.daily.time:0):db.best[id()]?.t
- let code=(d?'D'+day:'R'+(idx+1))+'-'+(score||0),url=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+code:''
- let msg='The World’s Easiest Game · '+(d?'Daily':rooms[idx][0])+' · '+(score?'Beat '+fmt(score):'Can you clear it?')+' '+(url||code)
+ let d=mode==='daily',score=d?(db.daily?.day===day?db.daily.time:0):db.times[id()]
+ let code=(d?'D'+day:'R'+(idx+1)+'L'+difficulty())+'-'+(score||0),url=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+code:''
+ let msg='The World’s Easiest Game · '+(d?'Daily':nameOf(idx))+' · '+(score?'Beat '+fmt(score):'Can you clear it?')+' '+(url||code)
  modal('Challenge a friend','<p>Send this '+(url?'link':'code to someone with the game')+'.</p><input readonly id="msg"><p>'+btn('Share or copy','send()')+btn('Save scorecard','card()')+'</p><input id="code" placeholder="Enter a challenge code">'+btn('Load challenge','challenge($(&quot;code&quot;).value)'))
  $('msg').value=msg
 }
 async function send(){let text=$('msg').value;try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('msg').value='Copied!';setTimeout(()=>{if($('msg'))$('msg').value=text},1100)}catch{$('msg')?.select()}}
-function challenge(code){let m=code.trim().match(/([RD])(\d{1,6})-(\d{1,9})$/i);if(!m)return modal('Invalid challenge','Check the code.');let d=m[1].toUpperCase()==='D',r=+m[2];if(d?r!==day:r<1||r>12)return modal('Challenge unavailable','Check the room or daily date.');start(d?daily[0]:r-1,d);say(+m[3]?'Your target is '+fmt(+m[3])+'. No pressure.':'Someone thinks you can do this.')}
+function challenge(code){
+ let m=code.trim().match(/([RD])(\d{1,6})(?:L([012]))?-(\d{1,9})$/i)
+ if(!m)return modal('Invalid challenge','Check the code.')
+ let d=m[1].toUpperCase()==='D',r=+m[2]
+ if(d?r!==day:r<1||r>ROOMS)return modal('Challenge unavailable','Check the code or daily date.')
+ if(!d)raceDifficulty=Number(m[3]||0)
+ start(d?daily[0]:r-1,d?'daily':'race');challengeTarget=+m[4]
+ $('line').textContent=challengeTarget?'Target · '+fmt(challengeTarget):'Your friend has a strange sense of humour.'
+}
 function input(key,v){if(box.open)return;if(film){if(v)stopFilm();return}if(dead)return;if(v){try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}started=true;if(key==='jump'&&!held.jump)buffer=7}held[key]=v}
 const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyW:'jump',ArrowUp:'jump'}
 onkeydown=e=>{if(box.open||e.repeat)return;if(film){stopFilm();return}if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='KeyR'&&!dead){started=true;fail('retry')};if(keys[e.code]){e.preventDefault();input(keys[e.code],true)}}
 onkeyup=e=>{if(keys[e.code])input(keys[e.code],false)}
 for(let el of document.querySelectorAll('[data-key]')){el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);input(el.dataset.key,true)};el.onlostpointercapture=()=>input(el.dataset.key,false)}
 onblur=()=>{held={};if(started&&!box.open&&!film)pause()}
-onpagehide=save
+onpagehide=persist
 let prev=0,acc=0
 function loop(now){acc+=Math.min(100,now-prev);prev=now
- while(acc>=1000/60){acc-=1000/60;if(!box.open){if(film){if(++film.frame>=film.path.length)stopFilm()}else step()}}
+ while(acc>=1000/60){acc-=1000/60;if(!box.open&&!document.hidden){if(film){if(++film.frame>=film.path.length)stopFilm()}else step()}}
  draw(now);requestAnimationFrame(loop)}
-reset();if(location.hash)challenge(location.hash.slice(1));requestAnimationFrame(loop)
-</script></html>
+reset();voiceLabel();picker();requestAnimationFrame(loop)</script></html>
