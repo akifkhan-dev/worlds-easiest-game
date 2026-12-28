@@ -123,7 +123,7 @@ const opponent={...runner,seat:2,name:'Opponent',skin:4}
 match={playing:true,info:{players:[runner,opponent],code:'0123ABCD',self:1,host:1,ms:1500,cool:0},slowUntil:performance.now()+3000}
 start(1,'online')
 assert.equal(difficulty(),1)
-renderRace(match)
+raceMenu();assert(!box.innerHTML.includes('>Back<'));box.close()
 held.right=started=true;step();assert(p.x<32&&p.x>30)
 buffer=7;held.jump=true;const px=p.x;step();assert(p.x-px>2)
 match.busy=true;jam();assert.equal(match.next,'jam')

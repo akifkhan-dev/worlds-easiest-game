@@ -440,7 +440,7 @@ function exitRace(message){
  if(!m.watch&&m.info)raceRequest(m,'leave').catch(()=>{})
  document.body.classList.remove('online')
  $('raceBar').hidden=true
- if(m.playing)start(db.stage)
+ if(m.playing){held={};start(db.stage)}
  else box.close()
  if(message){multiplayer(m.code);const note=document.createElement('p');note.textContent=message;box.prepend(note)}
 }
@@ -466,7 +466,7 @@ async function raceCall(action='sync'){
   const self=info.players.find(r=>r.seat===info.self)
   if(!m.playing&&!m.lobbyReady){
    m.lobbyReady=true
-   modal(m.watch?'Spectator':'Starting grid','<div id="lobby"></div>'+btn('Copy invite','invite()')+btn('Leave','exitRace()'))
+   modal(m.watch?'Spectator':'Starting grid','<div id="lobby"></div>'+btn('Copy invite','invite()')+'<div id="inviteField"></div>'+btn('Leave','exitRace()'))
   }
   if(!m.watch&&!m.playing&&info.ms!==null&&info.ms>=0){
    m.playing=true;film=null;start(info.course,'online')
@@ -515,10 +515,15 @@ function raceMenu(){
 }
 async function invite(){
  const m=match
+ const url=location.href.split('#')[0]+'#room-'+m.code
+ const field=$('inviteField')
+ field.innerHTML='<input readonly aria-label="Invite link">'
+ field.firstChild.value=url
+ field.firstChild.select()
  try{
-  await navigator.clipboard.writeText(location.href.split('#')[0]+'#room-'+m.code)
-  toast('Invite copied')
- }catch{toast('Room code · '+m.code)}
+  await navigator.clipboard.writeText(url)
+  if(field.isConnected)field.firstChild.setAttribute('aria-label','Copied invite link')
+ }catch{if(field.isConnected)field.firstChild.select()}
 }
 function jam(){
  if(match?.playing&&!match.done&&!box.open&&!match.info.cool)raceCall('jam')
@@ -771,10 +776,10 @@ function draw(now){
 function btn(label,fn,primary=false){return '<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>'}
 function modal(title,html){
  if(showtime){showtime=0;fanfare.pause();advance();return}
- held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
+ held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing||match)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
  if(!box.open)box.showModal();box.scrollTop=0;save()
 }
-box.oncancel=e=>{if(finish||choosing||decision||match&&!match.playing||match?.done)e.preventDefault()}
+box.oncancel=e=>{if(finish||choosing||decision||(match&&!match.playing)||match?.done)e.preventDefault()}
 function picker(){
  choosing=true
  modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.slice(0,personal()?4:3).map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.','Your worst obstacle gets extra practice.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
