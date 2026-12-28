@@ -101,6 +101,22 @@ for(let i=0;i<11;i++){
  for(let k=0;k<6;k++){clearSection();if(finish)break}
  assert(finish);console.log('world',i)
 }
+challenge('daily');assert.equal(mode,'daily')
+db.stage=410;db.section=3;db.attempt=2;db.target=0
+for(const [room] of signals){
+ start(room);held.left=started=true
+ for(let i=0;i<11;i++)step()
+ assert.equal(mode,'vault');draw(100);clearSection()
+ assert(db.tapes.includes(room));advance();assert.equal(mode,'story')
+ assert.equal(db.stage,410);assert.equal(db.section,3)
+}
+assert.equal(db.tapes.length,4)
+for(let i of [3,4]){finale();assert(box.innerHTML.includes('Mix both tracks'));ending(i)}
+assert.equal(db.endings.length,5)
+assert(aliasOK('Akif_01')&&!aliasOK('<b>'))
+assert(matrix.length===33&&matrix.every(row=>row.length===33))
+assert(lastFailure.path.length);assert(db.longest>0)
+console.log('Secret routes, five endings, clip history and daily link passed')
 `,sandbox)
 // Sweep all courses, retry decks and activation patterns.
 let counts=new Set()
