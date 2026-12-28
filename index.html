@@ -8,9 +8,16 @@
 
 .pick{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pick canvas{display:block;margin:4px auto 9px;width:60px;image-rendering:pixelated}.pick button{margin:0;background:#16122c}.selected,.pick .selected{border-color:#69fcd1;color:#69fcd1;box-shadow:inset 0 0 0 1px #69fcd1;background:#18323b}dialog::backdrop{background:#100c24aa;backdrop-filter:blur(3px)}dialog h2{margin-bottom:7px}dialog p{color:#ded8ee}#bar{position:relative}#bar:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(16.6667% - 2px),#171327 calc(16.6667% - 2px) 16.6667%)}
 @media(max-width:560px){#nameplate{max-width:36%;font-size:10px}.pick canvas{width:44px}dialog{padding:14px}nav{font-size:11px}}
+
+.lane{height:4px;position:relative;background:#423859;margin:22px 0 10px}.lane canvas{position:absolute;bottom:2px;transition:left .9s linear;image-rendering:pixelated}.lane i{display:block;height:100%;min-width:4px;transition:width .9s linear}
+.online header,.online footer{display:none}
+#raceBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+#raceBar button{padding:7px 10px}#jam:disabled{opacity:.6}
+@media(max-height:520px) and (orientation:landscape){.online #screen{height:calc(100svh - 140px)}}
 </style>
 <main>
-<header><canvas id="logo" width="150" height="26" aria-label="The World's Easiest Game"></canvas><div class="row"><button onclick="dailyMenu()">☀ Daily</button><button onclick="stats()">▥ Rage stats</button><button onclick="awards()">★ Awards</button><button onclick="settings()" aria-label="Settings">⚙</button></div></header>
+<header><canvas id="logo" width="150" height="26" aria-label="The World's Easiest Game"></canvas><div class="row"><button class="primary" onclick="multiplayer()">Online</button><button onclick="dailyMenu()">☀ Daily</button><button onclick="stats()">▥ Rage stats</button><button onclick="awards()">★ Awards</button><button onclick="settings()" aria-label="Settings">⚙</button></div></header>
+<div id="raceBar" hidden><span id="position"></span><button onclick="jam()" id="jam" class="primary">Jam [Q]</button><button onclick="raceMenu()">Standings</button></div>
 <section>
 <nav><b id="level"></b><span id="nameplate"></span><div class="fill"></div><i id="deaths"></i><span id="clock"></span><button onclick="pause()" aria-label="Pause">Ⅱ</button></nav>
 <div id="bar"><div id="progress"></div></div>
@@ -36,7 +43,7 @@ lines.push(...["That looked expensive.","Have you tried staying alive?","An inte
 lines.push(...["Are you jumping or making popcorn?","The floor would like a word.","Careful, you'll wear out the sky.","Is the ground charging you rent?","Save a jump for the obstacle.","You've done enough hopping for a lifetime.","The ceiling's starting to recognise you.","Do you land on special occasions?","Ah, a fascinating impression of a statue.","I'll put the kettle on.","We're losing daylight here.","Blink twice if you're still playing.","Lovely spot for a picnic.","I'll be in my dressing room.","Are we waiting for a bus?","The flag isn't coming to you.","We really must stop meeting here.","This bit again. My favourite.","You two should exchange numbers.","That's practically your home address.","You've worn a groove in that spot.","A local landmark at this point.","Do you have a season ticket?","I could draw this bit from memory.","Look who remembered the controls.","I kept your little square warm.","Been practising? We'll see.","I thought you'd made a clean getaway.","There goes my quiet evening.","Did you miss me that much?","Welcome back to the scene of the crime.","Oh good. The sequel.","Who taught you to do that?","Clean through. Check the footage.","I had a whole speech prepared.","Someone's been doing their homework.","Well, there goes my afternoon.","Save some talent for tomorrow.","Did you swap hands with a professional?","That was almost offensively tidy.","You've upset the tutorial.","Read the instructions. Then duck.","The lesson has developed opinions.","Your homework is trying to kill you.","Class dismissed. Eventually.","The teacher's marked you down.","Did you skip the first page?","There will be a practical exam.","The architect has revised the plans.","Mind the moving masonry.","That wall was a late addition.","Planning permission denied.","The blueprint was upside down.","That's a load bearing mistake.","Try the tradesman's entrance.","Lovely brickwork. Shame about the runner.","Even the clock's impatient.","Tick tock. That's your cue.","Was that a second or a week?","Time flies when you're panicking.","You're behind schedule.","The minute hand has a temper.","You might want a new watch.","Right on time. For a disaster.","Catch the flag if it'll let you.","That checkpoint has legs.","It's shy around strangers.","You've frightened the finish line.","The flag has other plans.","Try asking it nicely.","It was closer a moment ago.","It can smell desperation.","Finally. A speaking role.","Welcome to my side of the glass.","Mind the microphone.","I do my own stunts.","Try dodging a punchline.","Is this thing on?","Let's settle this in the booth.","I've been looking forward to this.","You trusted the sign. Adorable.","I never said the sign was accurate.","That's what you get for reading.","An arrow is just a suggestion.","The fine print's on the other side.","Who puts directions in a trap?","You really pressed it.","Big red button. Tiny impulse control.","Curiosity wins again.","That button was there for decoration.","I'm amazed it took you that long.","Didn't even hesitate, did you?","That flag's got teeth.","A convincing little forgery.","You fell for the cheap one.","The real flag sends its apologies.","That's a very expensive shortcut.","Looks can be terribly inconvenient.","You jumped. It took notes.","Everything you do, it does better.","You taught it that.","A charming little double act.","Stop giving it ideas.","It learnt from the best. Apparently.","You thought that was over?","Encore. By unpopular demand.","It followed you home.","You forgot to check behind you.","There's always a second opinion.","The past has caught up with you.","Roll the credits. Quickly.","What a magnificent ending.","Go on. Take a bow.","Congratulations. Probably.","Enjoy this very convincing parade.","You've beaten the entire game. Obviously.","Sorry, wrong envelope.","There was a page stuck together.","That was the rehearsal.","Did I say finished?","The spikes have formed a fan club.","Pointy end first again.","You could sell tickets to that.","Another donation to the spike collection.","They do come with a warning.","You found the sharp bit.","Try going over it this time.","Give the poor spike a rest.","The laser doesn't take requests.","That's one way to get a tan.","You walked into a light bulb.","Red means stop. Traditionally.","The beam was there first.","Quick as a flash. Almost.","You can't outrun light.","You make a lovely silhouette.","What a remarkable little crater.","Down you go, as advertised.","I'll send a lift.","There was a bridge in the budget.","Nice dive. No water.","The abyss says hello.","The gap appreciates your business.","That was a very short flight.","You were practically there.","I could hear the applause starting.","One more step would've done it.","You could almost touch the flag.","That one hurt me as well.","A photo finish. Delete the photo.","The champagne's going back on ice.","Oh, that's going to sting.","I've noticed a pattern.","You have a type. It's dangerous.","Consider this a bespoke humiliation.","I've arranged a little extra practice.","Your favourite obstacle is back.","You made this personal.","I know exactly what you hate.","I've tailored the course to your talents."])
 const cast=['Chip','Nova','Bolt','Iris','Moss','Glitch'],colors=['#ffe363','#ff7a91','#69fcd1','#cb9aff','#b7ef6a','#7acaff']
 const levels=['Cheeky','Cruel','Unhinged','Personal']
-let db={tapes:[],runner:'Runner',token:'',streak:0,longest:0,hits:{},fx:-1,misses:Array(16).fill(0),focus:4,focusKey:'',lastSeen:0,daily:null,fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
+let db={spoken:[],tapes:[],runner:'Runner',token:'',streak:0,longest:0,hits:{},fx:-1,misses:Array(16).fill(0),focus:4,focusKey:'',lastSeen:0,daily:null,fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
 try{
  if(localStorage.easyV2){
   const previous=JSON.parse(localStorage.easyV2)
@@ -51,7 +58,7 @@ const day=Math.floor(Date.now()/86400000),daily=[0,1,2].map(i=>(day*37+i*103)%RO
 const badges=[['Skill Issue','Fail in the first room'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Fail near a checkpoint'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Touch a fake flag'],['Flawless Logic','Finish a clean room'],['One More Try','Fail 50 times'],['I Hate This Game','Reach an ending'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Clear a daily without dying'],['Déjà Vu','Beat a personal record'],['Read the Fine Print','Collect a gold seal']]
 let mode='story',idx=db.stage,leg=0,section=db.section,attempt=db.attempt,elapsed=db.elapsed,total=0,loss=0,p,t,traps,held={},buffer,started,dead,trace,last,film=null,finish=false,choosing=false,voiceIndex=10,clean=!elapsed,seal,gotSeal,draft=db.avatar,diff=db.diff,challengeTarget=0
 let target=db.target
-const voices=[new Audio('narrator.mp3'),new Audio('quips.mp3'),...Array.from({length:4},(_,i)=>new Audio('booth'+i+'.mp3'))]
+const voices=[new Audio('quips.mp3')]
 for(const clip of voices){clip.preload='auto';clip.preservesPitch=true;clip.playbackRate=1.08}
 let speechStop,serial=0,pending=null
 // Every automatic reaction uses the same rolling exclusion list, including endings.
@@ -67,13 +74,21 @@ function say(preferred,failed=false){
   const options=pool.filter(n=>!db.recent.includes(n))
   return options[Math.floor(Math.random()*options.length)]
  }
- const n=pick(preferred)??pick(failed?jokes:neutral)??pick([...neutral,...jokes])
+ let n=pick(preferred)??pick(failed?jokes:neutral)??pick([...neutral,...jokes])
+ if(db.speech){
+  const available=i=>!db.spoken.includes(i)&&!db.recent.includes(i)
+  const pool=Array.from({length:48},(_,i)=>16+i)
+  const choose=list=>{const a=list.filter(available);return a[Math.floor(Math.random()*a.length)]}
+  const priority=failed?[16,17,19,20,21,23,24,25,26,27,29,30,31,32,33,35,36,38,39,40,42,44,45,46,47,48,49,50,57,59,60,61,62]:[22,34,37,41,43,51,52,53,54,55,56,58,63]
+  n=choose(preferred.filter(i=>i>=16&&i<64))??choose(priority)??choose(pool)??n
+  if(n>=16&&n<64&&!db.spoken.includes(n))db.spoken=[...db.spoken,n].slice(-40)
+  else {voiceIndex=n;db.recent=[...db.recent,n].slice(-40);save();$('line').textContent=lines[n];stopVoice();return}
+ }
  voiceIndex=n;db.recent=[...db.recent,n].slice(-40);save()
  $('line').textContent=lines[n]
  stopVoice()
  if(!db.speech)return
- const bank=n<16?0:n<64?1:2+Math.floor((n-64)/40)
- const clip=voices[bank],width=bank===0?4:bank===1?3.3:3.5,start=(bank===0?n:bank===1?n-16:(n-64)%40)*width
+ const clip=voices[0],width=3.3,start=(n-16)*width
  clip.playbackRate=1.08
  const token=serial
  clip.currentTime=start+.02
@@ -97,7 +112,7 @@ function voiceLabel(){$('voice').textContent=db.speech?'Voice on':'Voice off'}
 function toggleVoice(){db.speech=!db.speech;voiceLabel();if(!db.speech)stopVoice();save()}
 const fmt=n=>n>=3600?Math.floor(n/3600)+'m '+((n%3600)/60).toFixed(1)+'s':(n/60).toFixed(2)+'s'
 let raceDifficulty=0
-const difficulty=()=>mode==='daily'?1:mode==='race'?raceDifficulty:db.diff
+const difficulty=()=>mode==='daily'||mode==='online'?1:mode==='race'?raceDifficulty:db.diff
 const id=()=>mode==='practice'?'p'+idx+'L'+difficulty():mode==='daily'?'d'+day+'-'+leg:'r'+idx+'L'+difficulty()
 function persist(){
  if(mode==='story'&&idx===db.stage&&!finish)Object.assign(db,{section,attempt,elapsed,target})
@@ -402,6 +417,113 @@ async function board(post=false){
  }catch{list.textContent=day!==Math.floor(Date.now()/86400000)?'New daily available. Reload to play.':'Could not sync. Your local times are safe.'}
 }
 
+let match=null
+function multiplayer(code=''){
+ if(film)stopFilm()
+ modal('Online races','<p>2–6 runners · one Cruel course · first to six flags wins. Quick match starts with the second runner. Anyone with the code can watch.</p>'+
+ nameField+'<p>'+btn('Quick match',"connectRace('quick')",true)+btn('Private room',"connectRace('create')")+'</p>'+
+ '<input maxlength="8" placeholder="Room code" aria-label="Room code" id="pin"><p>'+btn('Join race',"connectRace('join')")+btn('Watch',"connectRace('watch')")+'</p><p>Racing shares your nickname, avatar, progress and deaths. The clock keeps running in menus. Casual results use server arrival time.</p>')
+ $('alias').value=db.runner;$('pin').value=code
+}
+function connectRace(action){
+ const code=$('pin').value.trim().toUpperCase()
+ if(['watch','join'].includes(action)&&!/^([0-9A-F]{8})$/.test(code)){$('pin').setCustomValidity('Enter an eight-character room code.');$('pin').reportValidity();$('pin').oninput=()=>$('pin').setCustomValidity('');return}
+ if(action!=='watch'&&!readAlias()){$('alias').setCustomValidity('Use 1–16 letters, digits or underscores.');$('alias').reportValidity();$('alias').oninput=()=>$('alias').setCustomValidity('');return}
+ const m=match={code,ticket:crypto.randomUUID(),watch:action==='watch',slowUntil:0}
+ modal('Connecting…','<div id="lobby"></div>'+btn('Leave','exitRace()'))
+ raceCall(action)
+}
+function exitRace(message){
+ const m=match
+ if(!m)return
+ match=null;clearTimeout(m.timer)
+ if(!m.watch&&m.info)raceRequest(m,'leave').catch(()=>{})
+ document.body.classList.remove('online')
+ $('raceBar').hidden=true
+ if(m.playing)start(db.stage)
+ else box.close()
+ if(message){multiplayer(m.code);const note=document.createElement('p');note.textContent=message;box.prepend(note)}
+}
+function raceRequest(m,action){
+ const pos=m.done?SPAN*SECTIONS:m.playing?section*SPAN+Math.max(0,Math.min(SPAN-1,Math.round(p.x-30))):0
+ return fetch('https://yjmgsipwlzeatjlmhlwz.supabase.co/rest/v1/rpc/arena',{
+ method:'POST',headers:{apikey:'sb_publishable_VdPRoI0zKRoCKpFh-i_zdA_DA9Z1CAu','Content-Type':'application/json'},
+ body:JSON.stringify({action,ticket:m.ticket,pin:m.code,nickname:db.runner,skin:db.avatar,pos,losses:m.playing?loss:0}),
+ signal:AbortSignal.timeout(8500)
+ }).then(r=>{if(!r.ok)throw Error();return r.json()})
+}
+async function raceCall(action='sync'){
+ const m=match
+ if(!m)return
+ if(m.busy){if(action!=='sync'||m.done)m.next=action;return}
+ clearTimeout(m.timer);m.busy=true
+ try{
+  const info=await raceRequest(m,m.watch?'watch':action)
+  if(m!==match)return
+  if(info.error)return exitRace(info.error)
+  m.info=info;m.code=info.code;m.errors=0
+  m.slowUntil=performance.now()+info.slow
+  const self=info.players.find(r=>r.seat===info.self)
+  if(!m.playing&&!m.lobbyReady){
+   m.lobbyReady=true
+   modal(m.watch?'Spectator':'Starting grid','<div id="lobby"></div>'+btn('Copy invite','invite()')+btn('Leave','exitRace()'))
+  }
+  if(!m.watch&&!m.playing&&info.ms!==null&&info.ms>=0){
+   m.playing=true;film=null;start(info.course,'online')
+   document.body.classList.add('online');$('raceBar').hidden=false;say([41,54,56])
+  }
+  if(self?.time!=null&&!m.placed){
+   m.placed=true;stopVoice()
+   modal('Placed #'+(info.players.indexOf(self)+1),' <div id="lobby"></div>'+btn('Leave race','exitRace()'))
+  }
+  renderRace(m)
+ }catch(e){
+  if(match!==m)return
+  if(!m.info||(m.errors+=1)>=4)return exitRace('Connection lost. Check your connection and try again.')
+  $(m.playing&&!m.placed?'position':'lobby').textContent='Reconnecting…'
+ }finally{
+  m.busy=false
+  if(match===m){
+   const next=m.next;m.next=null
+   m.timer=setTimeout(()=>raceCall(next||'sync'),next?0:m.placed?2500:1000)
+  }
+ }
+}
+function renderRace(m){
+ const {players,self,host,ms,code,cool}=m.info
+ const rank=players.findIndex(r=>r.seat===self)+1
+ const time=ms===null?'Waiting for runners':ms<0?'Starting in '+Math.ceil(-ms/1000):fmt(ms*.06)
+ if(m.playing){
+  $('position').textContent='#'+rank+'/'+players.length+' · '+time
+  $('jam').disabled=!!cool||m.done
+  $('jam').textContent=cool?'Jam · '+cool+'s':'Jam [Q]'
+ }
+ const panel=$('lobby')
+ if(!panel)return
+ const lanes=players.map((r,i)=>{
+  const label=r.time!=null?fmt(r.time*.06):r.offline?'Offline':Math.floor(r.x*100/(SPAN*SECTIONS))+'% · ☠ '+r.loss
+  return '<article><b style="color:'+colors[r.skin]+'">'+(i+1)+' '+(aliasOK(r.name)?r.name:'Player')+(r.seat===self?' (you)':'')+'</b><span>'+label+'</span></article><div class="lane"><i style="background:'+colors[r.skin]+';width:'+100*r.x/(SPAN*SECTIONS)+'%"></i><canvas width="24" height="24" id="seat'+r.seat+'" style="left:'+Math.min(94,95*r.x/(SPAN*SECTIONS))+'%"></canvas></div>'
+ }).join('')
+ panel.innerHTML='<p>ROOM · <b style="color:#6affce;letter-spacing:3px">'+code+'</b></p><p>'+time+'</p>'+lanes+
+ (!m.watch&&self===host&&ms===null&&players.length>=2?btn('Start race',"raceCall('launch')",true):'')+
+ (m.watch?'<p>Live standings · watching only</p>':'<p>Jam slows the leading rival on the ground for 3 seconds. Recharge · 18 seconds.</p>')
+ for(const r of players)sprite($('seat'+r.seat).getContext('2d'),5,8,1,Math.floor((ms||0)/166),r.skin)
+}
+function raceMenu(){
+ modal('Race live','<div id="lobby"></div>'+btn('Resume','box.close()',true)+btn('Leave race','exitRace()'))
+ renderRace(match)
+}
+async function invite(){
+ const m=match
+ try{
+  await navigator.clipboard.writeText(location.href.split('#')[0]+'#room-'+m.code)
+  toast('Invite copied')
+ }catch{toast('Room code · '+m.code)}
+}
+function jam(){
+ if(match?.playing&&!match.done&&!box.open&&!match.info.cool)raceCall('jam')
+}
+
 function reset(){
  t=buffer=dead=0;p={x:30,y:153,vy:0,coy:5,nextHit:249,face:1};started=false;held={};trace=[]
  traps=course(idx,section,Math.min(2,difficulty()));prepare()
@@ -448,7 +570,7 @@ function step(){
  if(buffer)buffer--
  if(!held.jump&&p.vy< -3.65)p.vy=-3.65
  if(dir)p.face=dir
- p.x=Math.max(7,p.x+dir*SPEED)
+ p.x=Math.max(7,p.x+dir*SPEED*(match?.playing&&match.slowUntil>performance.now()&&p.y===153&&p.vy===0 ? .48 : 1))
  if(mode==='story'&&section===0&&p.x===7&&dir<0&&signal()>=0)return backstage()
  let bottom=p.y+14;p.vy+=.32;p.y+=p.vy
  let pit=false,hit=null
@@ -487,6 +609,9 @@ function checkpoint(){
  beep(440,1200,.24)
  db.streak=0
  if(mode==='vault')return recover()
+ if(mode==='online'&&section===SECTIONS-1){
+  match.done=true;held={};modal('Checking finish…','<div id="lobby"></div>'+btn('Leave race','exitRace()'));raceCall();return
+ }
  if(++section<SECTIONS){
   target=-1;attempt=0;let carry=held;reset();held=carry;started=!!held.right
   toast((mode==='story'&&idx===db.stage?'Checkpoint saved':'Checkpoint')+' · '+fmt(elapsed));persist();return
@@ -638,6 +763,7 @@ function draw(now){
   for(let j=0;j<5;j++)rect(0,107+9*j,4+Math.sin(now/80+j)*3,5,mint)
  }
  if(mode==='vault'&&!film){rect(0,0,480,7,ink);rect(0,209,480,7,ink);letters(c,'REC   0'+(signal()+1),410,15,1,'white')}
+ if(match?.playing&&match.slowUntil>performance.now()){rect(190,8,100,16,ink);letters(c,'JAMMED',221,13,1,'#ff7788')}
  if(film&&!film.number){rect(8,8,95,15,ink);letters(c,'REPLAY   ESC',13,12,1,mint)}
  $('clock').textContent=fmt(mode==='daily'?total:elapsed);$('deaths').textContent='☠ '+loss
  $('progress').style.width=100*((film?film.section:section)%SECTIONS+Math.max(0,x-30)/SPAN)/SECTIONS+'%'
@@ -648,7 +774,7 @@ function modal(title,html){
  held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
  if(!box.open)box.showModal();box.scrollTop=0;save()
 }
-box.oncancel=e=>{if(finish||choosing||decision)e.preventDefault()}
+box.oncancel=e=>{if(finish||choosing||decision||match&&!match.playing||match?.done)e.preventDefault()}
 function picker(){
  choosing=true
  modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.slice(0,personal()?4:3).map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.','Your worst obstacle gets extra practice.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
@@ -664,7 +790,7 @@ function enterGame(){
  db.lastSeen=Date.now();save()
 }
 function rows(items){return items.map(([a,b])=>'<article>'+a+'<span>'+b+'</span></article>').join('')}
-function pause(){modal('Take your time.',btn('Resume','box.close()',true)+(mode==='vault'?btn('Leave channel','returnFromVault()'):btn('Recordings','journal()'))+btn('Global daily','board()')+btn('Failure clip','clip()')+btn('Rooms','choose()')+btn('Boss practice','practice()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
+function pause(){if(match)return raceMenu();modal('Take your time.',btn('Resume','box.close()',true)+btn('Online','multiplayer()')+(mode==='vault'?btn('Leave channel','returnFromVault()'):btn('Recordings','journal()'))+btn('Global daily','board()')+btn('Failure clip','clip()')+btn('Rooms','choose()')+btn('Boss practice','practice()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
 function stats(){modal('Rage stats',rows([['Total deaths',db.fails],['Longest failure streak',db.longest],['Nemesis',nemesis()],['Falls',db.falls],['Spike hugs',db.spikes],['Near misses',db.near],['Jumps',db.jumps],['Time donated',Math.floor(db.time/216000)+'h '+Math.floor(db.time/3600%60)+'m'],['Endings found',db.endings.length],['Gold seals',Object.keys(db.seals).length],['Awards',db.badges.length+'/'+badges.length]])+btn('Rage certificate','card()'))}
 function awards(){modal('Awards · '+db.badges.length+'/'+badges.length,rows(badges.map(([a,b],i)=>[db.badges.includes(i)?'<b>★ '+a+'</b>':'☆ '+a,b])))}
 function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+(mode==='story'?btn('Change avatar','picker()'):'')+btn('Death animations','effectsMenu()')+btn('Boss practice','practice()')+levels.slice(0,personal()?4:3).map((v,i)=>btn(v,'changeDifficulty('+i+')',i===db.diff)).join('')+'<p>Changing difficulty restarts the current section. Daily runs use Cruel. Saves stay in this browser.</p>')}
@@ -801,6 +927,7 @@ function share(){
 }
 async function send(){let text=$('msg').value;try{if(navigator.share)return await navigator.share({text});await navigator.clipboard.writeText(text);$('msg').value='Copied!';setTimeout(()=>{if($('msg'))$('msg').value=text},1100)}catch{$('msg')?.select()}}
 function challenge(code){
+ if(/^room-[0-9A-F]{8}$/.test(code)){start(db.stage);return multiplayer(code.slice(5))}
  if(code==='daily')return start(daily[0],'daily')
  let m=code.trim().match(/([RD])(\d{1,6})(?:L([0123]))?(?:F(\d{1,2}))?-(\d{1,9})$/i)
  if(!m)return modal('Invalid challenge','Check the code.')
@@ -812,13 +939,13 @@ function challenge(code){
 }
 function input(key,v){if(showtime||box.open)return;if(film){if(v)stopFilm();return}if(dead)return;if(v){try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}started=true;if(key==='jump'&&!held.jump)buffer=7}held[key]=v}
 const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Space:'jump',KeyW:'jump',ArrowUp:'jump'}
-onkeydown=e=>{if(showtime||box.open||e.repeat)return;if(film){stopFilm();return}if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='KeyR'&&!dead){started=true;fail('retry')};if(keys[e.code]){e.preventDefault();input(keys[e.code],true)}}
+onkeydown=e=>{if(showtime||box.open||e.repeat)return;if(film){stopFilm();return}if(e.code==='Escape'||e.code==='KeyP')pause();if(e.code==='KeyQ')jam();if(e.code==='KeyR'&&!dead){started=true;fail('retry')};if(keys[e.code]){e.preventDefault();input(keys[e.code],true)}}
 onkeyup=e=>{if(keys[e.code])input(keys[e.code],false)}
 for(let el of document.querySelectorAll('[data-key]')){el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);input(el.dataset.key,true)};el.onlostpointercapture=()=>input(el.dataset.key,false)}
 onblur=()=>{held={};if(started&&!box.open&&!film)pause()}
 onpagehide=()=>{db.lastSeen=Date.now();stopVoice();persist()}
 let prev=0,acc=0
 function loop(now){acc+=Math.min(100,now-prev);prev=now
- while(acc>=1000/60){acc-=1000/60;if(!box.open&&!document.hidden){if(film){if(++film.frame>=film.path.length)stopFilm()}else step()}}
+ while(acc>=1000/60){acc-=1000/60;if(!box.open&&!document.hidden&&!match?.done){if(film){if(++film.frame>=film.path.length)stopFilm()}else step()}}
  draw(now);requestAnimationFrame(loop)}
 reset();voiceLabel();picker();requestAnimationFrame(loop)</script></html>

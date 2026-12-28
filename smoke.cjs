@@ -5,7 +5,7 @@ assert(hours>=18)
 console.log('Minimum hours',hours)
 const ctx={fillRect(){},save(){},restore(){},scale(){},translate(){},createLinearGradient(){return {addColorStop(){}}}}
 const elements={},get=id=>elements[id]??={style:{},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false}}
-const sandbox={document:{getElementById:get,querySelectorAll:()=>[]},location:{hash:''},requestAnimationFrame(){},localStorage:{},setTimeout(){},setInterval(){},clearInterval(){},clearTimeout(){},onkeydown:null,onkeyup:null,onblur:null,onpagehide:null,assert,Audio:class{pause(){} play(){return Promise.resolve()}},console}
+const sandbox={performance,document:{body:{classList:{add(){},remove(){}}},getElementById:get,querySelectorAll:()=>[]},location:{hash:''},requestAnimationFrame(){},localStorage:{},setTimeout(){},setInterval(){},clearInterval(){},clearTimeout(){},onkeydown:null,onkeyup:null,onblur:null,onpagehide:null,assert,Audio:class{pause(){} play(){return Promise.resolve()}},console}
 const source=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(fs.readFileSync('course.js','utf8')+'\n'+source+`
 assert(choosing);enterGame();draw(0);assert(!box.open)
@@ -24,7 +24,7 @@ assert.notEqual(traps[0].code,1)
 const history=[...db.recent]
 for(let n=0;n<800;n++){
  say(n%4?[1,4,5]:[3,63],n%4!==0)
- assert(lines[voiceIndex]&&!history.slice(-40).includes(voiceIndex))
+ assert(voiceIndex>=16&&voiceIndex<64);assert(lines[voiceIndex]&&!history.slice(-40).includes(voiceIndex))
  history.push(voiceIndex)
 }
 assert.deepEqual(JSON.parse(localStorage.easyV2).recent.join(),history.slice(-40).join())
@@ -40,7 +40,7 @@ assert.equal(db.stage,1);assert.equal(db.section,1)
 for(let n=0;n<3;n++){db.stage=ROOMS-1;db.section=0;start(db.stage);for(let i=0;i<SECTIONS;i++)checkpoint();assert(decision);ending(n)}
 assert.equal(db.endings.length,3)
 assert(lines.length>=200)
-assert(voices.every(v=>v.playbackRate===1.08))
+assert.equal(voices.length,1);assert(voices.every(v=>v.playbackRate===1.08))
 assert.equal(new Set(lines).size,lines.length)
 db.speech=false
 db.stage=3;db.section=0;db.misses[5]=8;db.diff=3;start(3)
@@ -117,6 +117,21 @@ assert(aliasOK('Akif_01')&&!aliasOK('<b>'))
 assert(matrix.length===33&&matrix.every(row=>row.length===33))
 assert(lastFailure.path.length);assert(db.longest>0)
 console.log('Secret routes, five endings, clip history and daily link passed')
+const snapshot5=JSON.stringify([db.stage,db.section,db.elapsed,db.attempt])
+const runner={seat:1,name:'Runner',skin:0,x:0,loss:0,time:null}
+const opponent={...runner,seat:2,name:'Opponent',skin:4}
+match={playing:true,info:{players:[runner,opponent],code:'0123ABCD',self:1,host:1,ms:1500,cool:0},slowUntil:performance.now()+3000}
+start(1,'online')
+assert.equal(difficulty(),1)
+renderRace(match)
+held.right=started=true;step();assert(p.x<32&&p.x>30)
+buffer=7;held.jump=true;const px=p.x;step();assert(p.x-px>2)
+match.busy=true;jam();assert.equal(match.next,'jam')
+for(let n=0;n<6;n++)checkpoint()
+assert(match.done);assert.equal(mode,'online')
+match.watch=true;exitRace();assert.equal(mode,'story')
+assert.equal(snapshot5,JSON.stringify([db.stage,db.section,db.elapsed,db.attempt]))
+console.log('Online race, sabotage, standings, save isolation and single voice passed')
 `,sandbox)
 // Sweep all courses, retry decks and activation patterns.
 let counts=new Set()
