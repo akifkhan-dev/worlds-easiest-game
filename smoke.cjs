@@ -7,7 +7,47 @@ const ctx={fillRect(){},save(){},restore(){},scale(){},translate(){},createLinea
 const elements={},get=id=>elements[id]??={style:{},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false}}
 const sandbox={performance,document:{body:{classList:{add(){},remove(){}}},getElementById:get,querySelectorAll:()=>[]},location:{hash:''},requestAnimationFrame(){},localStorage:{},setTimeout(){},setInterval(){},clearInterval(){},clearTimeout(){},onkeydown:null,onkeyup:null,onblur:null,onpagehide:null,assert,Audio:class{pause(){} play(){return Promise.resolve()}},console}
 const source=fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]
-vm.runInNewContext(fs.readFileSync('course.js','utf8')+'\n'+source+`
+const game=fs.readFileSync('course.js','utf8')+'\n'+source
+vm.runInNewContext(game+`
+assert(box.innerHTML.includes('Play Last Laugh'))
+const originalSave=()=>JSON.stringify([db.stage,db.section,db.elapsed,db.attempt,db.target,db.diff,db.seals,db.times])
+const saved=originalSave()
+enterRound();assert(!choosing&&shortGame())
+for(let i=0;i<2;i++){
+ held.right=started=true
+ for(let j=0;j<150&&!dead;j++)step()
+ assert(dead)
+ if(!i)assert.equal(db.spikes,1)
+ else assert.equal(db.falls,1)
+ while(dead)step()
+ if(!i)assert.equal(traps[0].code,1)
+}
+assert.equal(round.stolen,1);assert(traps[0].stolen)
+const activeActs=new Set()
+for(let j=0;j<70000&&!finish;j++){
+ activeActs.add(round.act)
+ if(!dead)held.right=started=true
+ step()
+ if(j%200===0)draw(100)
+}
+assert.equal(activeActs.size,3);assert(finish&&db.laughWins===1)
+assert(box.innerHTML.includes('Play again'));assert.equal(originalSave(),saved)
+console.log('No-jump full round',loss,'deaths',fmt(elapsed),round.stolen,'stolen')
+const previous=db.laughBest.time
+playRound();assert(!finish&&!loss&&!round.stolen&&!round.gold&&!elapsed)
+for(let tick=0;tick<70000&&!finish;tick++){
+ if(!dead){
+  held.right=started=true
+  if(!gotSeal&&p.x>seal-46&&p.x<seal-43){held.jump=true;buffer=7}
+ }
+ step()
+}
+assert(finish);assert.equal(round.gold,3);assert(box.innerHTML.includes('You own the booth'))
+assert.equal(db.laughBest.time,Math.min(elapsed,previous))
+assert.equal(originalSave(),saved)
+console.log('Replay, best, seal retention and campaign isolation passed')
+`,{...sandbox,localStorage:{}})
+vm.runInNewContext(game+`
 assert(choosing);enterGame();draw(0);assert(!box.open)
 held.right=started=true;for(let j=0;j<140&&!dead;j++)step()
 assert(dead);assert.equal(attempt,1)

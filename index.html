@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The World's Easiest Game</title>
+<meta name="description" content="Reach three green flags. The narrator changes each trap after it catches you. Fall for it twice and the trap is yours. Play in your browser with touch or keyboard.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#100f20;color:#fff6e7;font:700 14px monospace;min-height:100svh;display:grid;place-items:center;background-image:radial-gradient(ellipse at center,#272043,transparent 75%)}main{width:min(960px,95vw,137vh);padding:16px 0}header,nav,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:20px}button{color:inherit;cursor:pointer;background:#28243f;border:1px solid #494263;box-shadow:0 3px #090917;border-radius:7px;font:inherit;padding:10px 13px;touch-action:manipulation}button:hover,button:focus-visible{border-color:#65ffd1;color:#65ffd1}button:active{transform:translateY(2px)}#logo{width:300px;max-width:80vw;image-rendering:pixelated}section{background:#211e36;border:2px solid #46405f;border-radius:13px;overflow:hidden;box-shadow:0 14px 0 #0c0b19}nav{padding:14px 18px;font-size:15px}b,.green{color:#69fcd1}i{font-style:normal;color:#ff808b}small{color:#b4abc9;letter-spacing:1px}.fill{flex:1}#screen{width:100%;display:block;image-rendering:pixelated;touch-action:none}#bar{height:5px;background:#39324f}#progress{background:#69fcd1;height:100%;transition:width .3s}.talk{display:flex;align-items:center;padding:15px;gap:14px;min-height:85px}.face{background:#bb9aff;color:#1e1437;border-radius:9px;font:900 21px monospace;padding:11px 6px;box-shadow:0 4px #7852b2}.talk small{color:#c7a7ff;display:block;margin-bottom:5px}.talk span{font-size:16px;line-height:1.4}footer{margin-top:29px;color:#b8afce;font-size:13px}kbd{padding:4px 7px;background:#28243f;border-radius:4px;border:1px solid #494263;color:white}dialog{width:min(550px,94vw);background:#221e39;color:inherit;border:2px solid #63568a;border-radius:16px;padding:23px;max-height:89svh}dialog::backdrop{background:#080619cd}h2{margin:0 0 17px;color:#69fcd1}p{line-height:1.55}article{border-top:1px solid #443b61;padding:12px 0;display:flex;justify-content:space-between;gap:9px}article span{text-align:right;color:#cec4e3}dialog button{margin:5px 4px 5px 0}.primary{background:#69fcd1;color:#141129}.primary:hover{color:#30206a}#pad{display:none;touch-action:none;user-select:none}#pad button{touch-action:none;width:24%;height:62px;font-size:22px}#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#ffe37b;color:#151224;padding:12px;border-radius:8px;z-index:2}#toast:empty{display:none}input{width:100%;padding:10px;background:#100f20;color:white}
 @media(pointer:coarse),(max-width:740px){#pad{display:flex;margin-top:26px}.keys{display:none}header{justify-content:center;gap:14px;margin-bottom:12px}button{font-size:12px;padding:9px}nav{font-size:12px;padding:10px 7px;gap:6px}.talk{padding:10px;gap:9px}.talk span{font-size:13px}.face{font-size:16px}.talk button{font-size:11px}footer{margin-top:16px}main{width:97vw}#logo{width:243px}}
@@ -14,6 +15,19 @@
 #raceBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
 #raceBar button{padding:7px 10px}#jam:disabled{opacity:.6}
 @media(max-height:520px) and (orientation:landscape){.online #screen{height:calc(100svh - 140px)}}
+
+#marquee{display:block;image-rendering:pixelated;width:100%;border-radius:9px}
+dialog:has(#marquee){text-align:center;background:linear-gradient(#211931,#171329);border-color:#584579}
+dialog:has(#marquee) h2{color:#fff5dc;font-size:clamp(16px,4vw,24px);letter-spacing:-.6px}
+.brief{font-size:14px;margin:12px 0}.guide{color:#d7cee9;font-size:12px;margin:10px 0}
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cast button{min-width:0;margin:0;padding:3px;background:#29203f}
+.cast canvas{width:min(100%,48px);image-rendering:pixelated;display:block;margin:auto}
+.cast [aria-pressed=true]{background:#403558;border-color:#6affce;box-shadow:0 3px #48cca1}
+dialog:has(#marquee) .primary{width:100%;margin:3px 0 7px;padding:14px;font-size:16px;box-shadow:0 4px #379879}
+.result{display:flex;justify-content:space-between;background:#151026;padding:15px;border-radius:8px;text-align:center;margin-bottom:12px}
+.result b,.result small{display:block}.result b{font-size:clamp(14px,3.5vw,21px);margin-bottom:6px}
+@media(max-height:530px) and (orientation:landscape){#marquee{display:none}dialog:has(#marquee){padding:12px}dialog:has(#marquee) h2,.brief,.guide{margin:4px 0}.cast canvas{width:32px}}
 </style>
 <main>
 <header><canvas id="logo" width="150" height="26" aria-label="The World's Easiest Game"></canvas><div class="row"><button class="primary" onclick="multiplayer()">Online</button><button onclick="dailyMenu()">☀ Daily</button><button onclick="stats()">▥ Rage stats</button><button onclick="awards()">★ Awards</button><button onclick="settings()" aria-label="Settings">⚙</button></div></header>
@@ -31,7 +45,7 @@
 <script>
 'use strict'
 const $=id=>document.getElementById(id),c=$('screen').getContext('2d'),box=$('box'),ink='#211933',mint='#6affce'
-const font="A 0E11111F111111 B 1E11111E11111E C 0F10101010100F D 1E11111111111E E 1F10101E10101F F 1F10101E101010 G 0F10101711110F H 1111111F111111 I 1F04040404041F J 0702020212120C K 11121418141211 L 1010101010101F M 111B1515111111 N 11191513111111 O 0E11111111110E P 1E11111E101010 Q 0E11111115120D R 1E11111E141211 S 0F10100E01011E T 1F040404040404 U 1111111111110E V 11111111110A04 W 11111115151B11 X 11110A040A1111 Y 11110A04040404 Z 1F01020408101F ' 04040000000000".split(' ')
+const font="A 0E11111F111111 B 1E11111E11111E C 0F10101010100F D 1E11111111111E E 1F10101E10101F F 1F10101E101010 G 0F10101711110F H 1111111F111111 I 1F04040404041F J 0702020212120C K 11121418141211 L 1010101010101F M 111B1515111111 N 11191513111111 O 0E11111111110E P 1E11111E101010 Q 0E11111115120D R 1E11111E141211 S 0F10100E01011E T 1F040404040404 U 1111111111110E V 11111111110A04 W 11111115151B11 X 11110A040A1111 Y 11110A04040404 Z 1F01020408101F ' 04040000000000 0 0E11131519110E 1 040C040404040E 2 0E11010204081F 3 1F02040201110E 4 02060A121F0202 5 1F101E0101110E 6 0608101E11110E 7 1F010204080808 8 0E11110E11110E 9 0E11110F01020C".split(' ')
 function letters(ctx,str,x,y,s,col){ctx.fillStyle=col;for(let a of str){let k=font.indexOf(a);if(k>=0)for(let j=0;j<7;j++)for(let i=0;i<5;i++)if(parseInt(font[k+1].slice(j*2,j*2+2),16)&16>>i)ctx.fillRect(x+i*s,y+j*s,s,s);x+=6*s}}
 const logo=$('logo').getContext('2d')
 letters(logo,"THE WORLD'S",0,0,1,'#fff7ea');letters(logo,'EASIEST',0,11,2,mint);letters(logo,'GAME',96,11,2,'#fff7ea')
@@ -43,7 +57,7 @@ lines.push(...["That looked expensive.","Have you tried staying alive?","An inte
 lines.push(...["Are you jumping or making popcorn?","The floor would like a word.","Careful, you'll wear out the sky.","Is the ground charging you rent?","Save a jump for the obstacle.","You've done enough hopping for a lifetime.","The ceiling's starting to recognise you.","Do you land on special occasions?","Ah, a fascinating impression of a statue.","I'll put the kettle on.","We're losing daylight here.","Blink twice if you're still playing.","Lovely spot for a picnic.","I'll be in my dressing room.","Are we waiting for a bus?","The flag isn't coming to you.","We really must stop meeting here.","This bit again. My favourite.","You two should exchange numbers.","That's practically your home address.","You've worn a groove in that spot.","A local landmark at this point.","Do you have a season ticket?","I could draw this bit from memory.","Look who remembered the controls.","I kept your little square warm.","Been practising? We'll see.","I thought you'd made a clean getaway.","There goes my quiet evening.","Did you miss me that much?","Welcome back to the scene of the crime.","Oh good. The sequel.","Who taught you to do that?","Clean through. Check the footage.","I had a whole speech prepared.","Someone's been doing their homework.","Well, there goes my afternoon.","Save some talent for tomorrow.","Did you swap hands with a professional?","That was almost offensively tidy.","You've upset the tutorial.","Read the instructions. Then duck.","The lesson has developed opinions.","Your homework is trying to kill you.","Class dismissed. Eventually.","The teacher's marked you down.","Did you skip the first page?","There will be a practical exam.","The architect has revised the plans.","Mind the moving masonry.","That wall was a late addition.","Planning permission denied.","The blueprint was upside down.","That's a load bearing mistake.","Try the tradesman's entrance.","Lovely brickwork. Shame about the runner.","Even the clock's impatient.","Tick tock. That's your cue.","Was that a second or a week?","Time flies when you're panicking.","You're behind schedule.","The minute hand has a temper.","You might want a new watch.","Right on time. For a disaster.","Catch the flag if it'll let you.","That checkpoint has legs.","It's shy around strangers.","You've frightened the finish line.","The flag has other plans.","Try asking it nicely.","It was closer a moment ago.","It can smell desperation.","Finally. A speaking role.","Welcome to my side of the glass.","Mind the microphone.","I do my own stunts.","Try dodging a punchline.","Is this thing on?","Let's settle this in the booth.","I've been looking forward to this.","You trusted the sign. Adorable.","I never said the sign was accurate.","That's what you get for reading.","An arrow is just a suggestion.","The fine print's on the other side.","Who puts directions in a trap?","You really pressed it.","Big red button. Tiny impulse control.","Curiosity wins again.","That button was there for decoration.","I'm amazed it took you that long.","Didn't even hesitate, did you?","That flag's got teeth.","A convincing little forgery.","You fell for the cheap one.","The real flag sends its apologies.","That's a very expensive shortcut.","Looks can be terribly inconvenient.","You jumped. It took notes.","Everything you do, it does better.","You taught it that.","A charming little double act.","Stop giving it ideas.","It learnt from the best. Apparently.","You thought that was over?","Encore. By unpopular demand.","It followed you home.","You forgot to check behind you.","There's always a second opinion.","The past has caught up with you.","Roll the credits. Quickly.","What a magnificent ending.","Go on. Take a bow.","Congratulations. Probably.","Enjoy this very convincing parade.","You've beaten the entire game. Obviously.","Sorry, wrong envelope.","There was a page stuck together.","That was the rehearsal.","Did I say finished?","The spikes have formed a fan club.","Pointy end first again.","You could sell tickets to that.","Another donation to the spike collection.","They do come with a warning.","You found the sharp bit.","Try going over it this time.","Give the poor spike a rest.","The laser doesn't take requests.","That's one way to get a tan.","You walked into a light bulb.","Red means stop. Traditionally.","The beam was there first.","Quick as a flash. Almost.","You can't outrun light.","You make a lovely silhouette.","What a remarkable little crater.","Down you go, as advertised.","I'll send a lift.","There was a bridge in the budget.","Nice dive. No water.","The abyss says hello.","The gap appreciates your business.","That was a very short flight.","You were practically there.","I could hear the applause starting.","One more step would've done it.","You could almost touch the flag.","That one hurt me as well.","A photo finish. Delete the photo.","The champagne's going back on ice.","Oh, that's going to sting.","I've noticed a pattern.","You have a type. It's dangerous.","Consider this a bespoke humiliation.","I've arranged a little extra practice.","Your favourite obstacle is back.","You made this personal.","I know exactly what you hate.","I've tailored the course to your talents."])
 const cast=['Chip','Nova','Bolt','Iris','Moss','Glitch'],colors=['#ffe363','#ff7a91','#69fcd1','#cb9aff','#b7ef6a','#7acaff']
 const levels=['Cheeky','Cruel','Unhinged','Personal']
-let db={spoken:[],tapes:[],runner:'Runner',token:'',streak:0,longest:0,hits:{},fx:-1,misses:Array(16).fill(0),focus:4,focusKey:'',lastSeen:0,daily:null,fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
+let db={laughWins:0,laughBest:null,spoken:[],tapes:[],runner:'Runner',token:'',streak:0,longest:0,hits:{},fx:-1,misses:Array(16).fill(0),focus:4,focusKey:'',lastSeen:0,daily:null,fails:0,jumps:0,falls:0,spikes:0,near:0,time:0,won:0,badges:[],sound:true,speech:true,avatar:0,diff:0,stage:0,section:0,attempt:0,elapsed:0,times:{},recent:[],target:-1,endings:[],seals:{}}
 try{
  if(localStorage.easyV2){
   const previous=JSON.parse(localStorage.easyV2)
@@ -55,7 +69,7 @@ try{
 let toastTimer,ac,storageError=false
 function save(){try{localStorage.easyV2=JSON.stringify(db)}catch{if(!storageError)toast('Storage unavailable. Keep this tab open.');storageError=true}}
 const day=Math.floor(Date.now()/86400000),daily=[0,1,2].map(i=>(day*37+i*103)%ROOMS)
-const badges=[['Skill Issue','Fail in the first room'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Fail near a checkpoint'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Touch a fake flag'],['Flawless Logic','Finish a clean room'],['One More Try','Fail 50 times'],['I Hate This Game','Reach an ending'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Clear a daily without dying'],['Déjà Vu','Beat a personal record'],['Read the Fine Print','Collect a gold seal']]
+const badges=[['Skill Issue','Fail in the first room'],['Gravity’s Favourite','Fall 10 times'],['Almost a Legend','Fail near a checkpoint'],['Sharp Learner','Hit spikes 10 times'],['Trust Issues','Touch a fake flag'],['Flawless Logic','Finish a clean room'],['One More Try','Fail 50 times'],['I Hate This Game','Reach an ending'],['Daily Dose','Finish a daily run'],['Unreasonably Calm','Clear a daily without dying'],['Déjà Vu','Beat a personal record'],['Read the Fine Print','Collect a gold seal'],['Last Laugh','Reach all three flags'],['Hostile Takeover','Get all three seals in Last Laugh'],['No Comment','Beat Last Laugh without dying']]
 let mode='story',idx=db.stage,leg=0,section=db.section,attempt=db.attempt,elapsed=db.elapsed,total=0,loss=0,p,t,traps,held={},buffer,started,dead,trace,last,film=null,finish=false,choosing=false,voiceIndex=10,clean=!elapsed,seal,gotSeal,draft=db.avatar,diff=db.diff,challengeTarget=0
 let target=db.target
 const voices=[new Audio('quips.mp3')]
@@ -112,7 +126,7 @@ function voiceLabel(){$('voice').textContent=db.speech?'Voice on':'Voice off'}
 function toggleVoice(){db.speech=!db.speech;voiceLabel();if(!db.speech)stopVoice();save()}
 const fmt=n=>n>=3600?Math.floor(n/3600)+'m '+((n%3600)/60).toFixed(1)+'s':(n/60).toFixed(2)+'s'
 let raceDifficulty=0
-const difficulty=()=>mode==='daily'||mode==='online'?1:mode==='race'?raceDifficulty:db.diff
+const difficulty=()=>shortGame()?0:mode==='daily'||mode==='online'?1:mode==='race'?raceDifficulty:db.diff
 const id=()=>mode==='practice'?'p'+idx+'L'+difficulty():mode==='daily'?'d'+day+'-'+leg:'r'+idx+'L'+difficulty()
 function persist(){
  if(mode==='story'&&idx===db.stage&&!finish)Object.assign(db,{section,attempt,elapsed,target})
@@ -529,11 +543,112 @@ function jam(){
  if(match?.playing&&!match.done&&!box.open&&!match.info.cool)raceCall('jam')
 }
 
+// A standalone three-flag round. Each trap has its own two-strike memory.
+const acts=[[0,0,'Trust me'],[8,1,'Read the fine print'],[21,5,'Take the mic']]
+let round
+const shortGame=()=>mode==='laugh'
+function playRound(){
+ film=null;stopVoice()
+ round={act:0,strikes:[],stolen:0,gold:0,claimed:false,split:[],since:0,tip:''}
+ start(0,'laugh')
+ say([41,53,54,56])
+}
+function shortSetup(){
+ for(const a of traps){
+  const hits=round.strikes[a.slot]||0
+  if(hits===1)a.code=a.slot===0&&!round.act?1:outcome(idx,section,1+(a.slot+round.act*3)%10)
+  if(hits>=2)a.stolen=true
+ }
+ gotSeal=round.claimed
+ $('level').textContent='Flag '+(round.act+1)+'/3'
+ $('nameplate').textContent=acts[round.act][2]
+}
+function strike(slot){
+ if(slot<0)return
+ let hits=round.strikes[slot]=(round.strikes[slot]||0)+1
+ round.tip=hits===1?'WATCH WHAT COMES NEXT':'TRAP STOLEN'
+ if(hits===2){round.stolen++;beep(350,950,.25)}
+}
+function shortHud(x){
+ const note=round.tip&&x<118?round.tip:!round.act&&!loss&&x<100?'RIGHT TO THE FLAG':'STOLEN '+round.stolen
+ rect(7,189,466,20,ink)
+ letters(c,note,14,196,1,round.tip&&x<118?'#ffe363':mint)
+ for(let a of traps){
+  const j=173+14*a.slot
+  rect(j,196,10,6,a.stolen?mint:a.code?'#ffe363':x>a.x+120?'#746b96':'#fb738b')
+  if(Math.abs(x-a.x)<100)rect(j,192,10,2,'white')
+ }
+ letters(c,'GOLD '+round.gold,353,196,1,'#ffe363')
+ for(let i=0;i<3;i++)rect(412+i*18,195,13,8,i<=round.act?mint:'#51446d')
+}
+function finishAct(){
+ round.split.push(elapsed-round.since);round.since=elapsed
+ if(round.act<2){
+  const carry=held
+  round.act++;round.strikes=[];round.claimed=false;round.tip=round.act===1?'WATCH THE PULSE':'THE NARRATOR'
+  ;[idx,section]=acts[round.act];attempt=0;target=-1
+  reset();held=carry;started=!!held.right
+  say([63,55,30,44])
+  return
+ }
+ finish=true;held={}
+ const best=db.laughBest,record=!best||elapsed<best.time
+ if(record)db.laughBest={time:elapsed,deaths:loss}
+ db.laughWins++
+ if(!loss)unlock(14)
+ if(round.gold===3)unlock(13)
+ unlock(12);save();stopVoice()
+ if(db.sound){fanfare.currentTime=0;fanfare.play().catch(()=>{})}
+ recap(record)
+}
+function recap(record=false){
+ const ending=round.gold===3?'You own the booth.':!loss?'He has no notes.':round.stolen?'You stole the show.':'The mic goes quiet.'
+ const punch=round.gold===3?'Three seals buy the microphone. Your first line? “This should be easy.”':!loss?'The narrator checks the death counter. Then he checks the batteries.':round.stolen?'The narrator would like his traps back. Request denied.':'The narrator rehearsed a speech for this. You finished before he could find it.'
+ modal(ending,'<small>LAST LAUGH　/　3 FLAGS　'+(record?'★ NEW BEST':'')+'</small><p>'+punch+'</p>'+
+ '<div class="result">'+[[fmt(elapsed),'TIME'],[loss,'DEATHS'],[round.stolen,'STOLEN']].map(([v,k])=>'<div><b>'+v+'</b><small>'+k+'</small></div>').join('')+'</div>'+
+ rows([['Your best',fmt(db.laughBest.time)],['Gold seals',round.gold+' / 3'],...acts.map((a,i)=>[a[2],fmt(round.split[i])])])+
+ btn('Play again','playRound()',true)+btn('Challenge a friend','share()')+btn('Campaign','start(db.stage)'),true)
+}
+function introArt(){
+ const g=$('marquee').getContext('2d')
+ const r=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+ for(let j=0;j<7;j++)r(0,10*j,240,10,['#21183c','#342456','#513570','#814585','#c95789','#ff886f','#ffbc79'][j])
+ for(let j=0;j<28;j++)r((j*79)%240,(j*23)%36,j%2+1,1,'#ffe6bb')
+ for(let i=-16;i<17;i++){
+  const w=Math.floor(Math.sqrt(256-i*i))
+  if(i<5||i%4)r(165-w,39+i,2*w,1,'#ffe491')
+ }
+ for(let i=0;i<23;i++){let h=4+i*17%16;r(11*i,57-h,10,h,'#553266');r(11*i+2,59-h,2,2,'#ff957e')}
+ r(0,57,240,13,ink);r(0,57,240,2,mint)
+ for(let i=0;i<6;i++)for(let k=0;k<7;k++)r(97+9*i-k,50+k,k*2+1,1,'#ff697b')
+ r(207,30,2,27,'white');r(209,30,15,9,mint);r(224,32,4,5,mint)
+ sprite(g,68,42,1,0,draft)
+ for(let i=0;i<4;i++)r(53+i*7,37-i*3,3,2,'#fff6da')
+ r(8,7,112,23,ink);r(12,11,104,15,'#b99bff');r(105,28,5,5,ink)
+ letters(g,'LAST LAUGH',16,15,1,ink);letters(g,'LIVE',88,15,1,ink)
+ r(184,4,28,20,ink);r(186,6,24,16,'#b69af3')
+ r(190,12,6,2,ink);r(201,12,6,2,ink);r(197,17,6,2,ink)
+ r(182,9,4,11,ink);r(210,9,4,11,ink);r(208,18,2,8,ink);r(203,24,6,3,ink)
+}
+function launchMenu(){
+ modal('The World’s Easiest Game','<canvas width="240" height="70" aria-label="Last Laugh" id="marquee"></canvas>'+
+ '<p class="brief"><b>Reach three green flags.</b> Get caught once and the trick moves. Twice and you steal that trap for the rest of the round.</p>'+
+ '<div class="cast">'+cast.map((v,i)=>'<button aria-label="'+v+'" title="'+v+'" aria-pressed="'+(draft===i)+'" onclick="draft='+i+';launchMenu()"><canvas width="24" height="24" id="face'+i+'"></canvas></button>').join('')+'</div>'+
+ '<p class="guide">Browser · Keyboard or touch<br>Move ← → or A / D · Jump with Space or ▲<br>Hold to jump higher. Collect gold for a secret ending.</p>'+
+ btn('Play Last Laugh'+(db.laughBest?' · Best '+fmt(db.laughBest.time):'')+' ▸','enterRound()',true)+btn(db.elapsed||db.stage?'Resume campaign':'Long campaign','campaignPicker()')+btn(db.speech?'Voice on':'Voice off','toggleVoice();launchMenu()'))
+ introArt()
+ cast.forEach((_,i)=>sprite($('face'+i).getContext('2d'),5,8,1,0,i))
+}
+function campaignPicker(){campaignChosen=true;picker()}
+function enterRound(){boot=choosing=false;db.avatar=draft;save();playRound()}
+let campaignChosen=false
+
 function reset(){
  t=buffer=dead=0;p={x:30,y:153,vy:0,coy:5,nextHit:249,face:1};started=false;held={};trace=[]
  traps=course(idx,section,Math.min(2,difficulty()));prepare()
- if(target>=0)traps[target].code=outcome(idx,section,attempt)
+ if(!shortGame()&&target>=0)traps[target].code=outcome(idx,section,attempt)
  seal=traps[4].x+99;gotSeal=false
+ if(shortGame())return shortSetup()
  $('level').textContent=mode==='vault'?'Off air':mode==='daily'?'Daily '+(leg+1):'Room '+(idx+1)
  $('nameplate').textContent=boss>=0?villains[boss]:sets[world]+' · '+titles[idx%titles.length]
 }
@@ -550,8 +665,9 @@ function fail(reason,slot=-1){
  if(near)db.near++
  if(reason==='fall')db.falls++
  if(reason==='spike')db.spikes++
- if(idx===0)unlock(0);if(db.falls>=10)unlock(1);if(near)unlock(2);if(db.spikes>=10)unlock(3);if(db.fails>=50)unlock(6)
- if(slot>=0)target=slot
+ if(idx===0&&!shortGame())unlock(0);if(db.falls>=10)unlock(1);if(near)unlock(2);if(db.spikes>=10)unlock(3);if(db.fails>=50)unlock(6)
+ if(shortGame())strike(slot)
+ else if(slot>=0)target=slot
  const preferred=near?[8,25,58]:reason==='fall'?[2,7,26,59,60]:reason==='retry'?[5,28,38,49]:reason==='spike'?[4,1,61,62]:p.vy<0?[18,62]:[]
  say(mock(reason,slot,preferred),true);beep(240,39,.28)
  last={path:trace,offset:t-trace.length,traps,idx,section,seal,avatar:db.avatar};if(trace.length)lastFailure={...last,cause:reason==='retry'?'Voluntary surrender':cause,number:db.fails}
@@ -562,15 +678,15 @@ function step(){
   if(++showtime===240){showtime=0;fanfare.pause();advance();say(range(180,4))}
   return
  }
- if(dead){if(--dead===0)reset();return}
- if(!started){if(!finish&&++idle===600)say(range(72));return}
+ if(dead){if(shortGame())elapsed++;if(--dead===0)reset();return}
+ if(!started){if(shortGame()&&elapsed)elapsed++;if(!finish&&++idle===600)say(range(72));return}
  t++;db.time++;total++;elapsed++
  const dir=Number(!!held.right)-Number(!!held.left)
  updateHabits(dir)
  if(buffer&&p.coy){
   rest=0
   if(++leaps===5&&p.x<480)say(range(64))
-  for(const a of traps)if(a.trick===7&&Math.abs(a.x-p.x)<92&&a.jump==null)a.jump=t
+  for(const a of traps)if(!a.stolen&&a.trick===7&&Math.abs(a.x-p.x)<92&&a.jump==null)a.jump=t
   p.vy=-6.2;p.coy=buffer=0;db.jumps++;beep(230,670)}
  if(buffer)buffer--
  if(!held.jump&&p.vy< -3.65)p.vy=-3.65
@@ -580,6 +696,7 @@ function step(){
  let bottom=p.y+14;p.vy+=.32;p.y+=p.vy
  let pit=false,hit=null
  for(let a of traps){
+  if(a.stolen)continue
   if(a.trigger===null&&dir>0&&(p.x>=a.x-113||a===traps[0])){a.trigger=t;notice(a)}
   if(!a.code){
    if(a.zone===3&&Math.abs(p.x-a.x)<45&&p.y<121&&a.closed==null)a.closed=t
@@ -599,7 +716,7 @@ function step(){
  }
  if(!pit&&bottom<=167&&p.y>=153&&p.vy>=0){p.y=153;p.vy=0;p.coy=6}
  else if(p.coy)p.coy--
- if(!gotSeal&&Math.abs(p.x-seal)<10&&p.y<119){gotSeal=true;beep(680,1300);if(mode==='story'){db.seals[idx]=1;unlock(11);save()}}
+ if(!gotSeal&&Math.abs(p.x-seal)<10&&p.y<119){gotSeal=true;if(shortGame()){round.gold++;round.claimed=true}beep(680,1300);if(mode==='story'){db.seals[idx]=1;unlock(11);save()}}
  if(trace.length>=5400)trace.splice(0,600)
  trace.push([Math.round(p.x),Math.round(p.y),p.face,gotSeal])
  if(p.y>214)return fail('fall',p.fallSlot)
@@ -613,6 +730,7 @@ function checkpoint(){
  last={path:trace,offset:t-trace.length,traps,idx,section,seal,avatar:db.avatar}
  beep(440,1200,.24)
  db.streak=0
+ if(shortGame())return finishAct()
  if(mode==='vault')return recover()
  if(mode==='online'&&section===SECTIONS-1){
   match.done=true;held={};modal('Checking finish…','<div id="lobby"></div>'+btn('Leave race','exitRace()'));raceCall();return
@@ -646,6 +764,7 @@ function ending(n){
  modal(['Daylight','The new voice','Dead air','The understudy','Duet'][n],'<p>'+['The door clicks shut. For once, the ground stays exactly where you left it.','A yellow square appears on the monitor. It looks terrified. You lean into the microphone and promise an easy walk.','Every spike folds into the floor. The next runner strolls past your booth in perfect silence.','You loop his first audition. The booth accepts the recording. He slips out beside you. Behind the glass, his younger voice starts another shift.','Two tracks click into sync. Every exit opens at once. He takes off the headphones. “That last jump,” he says, “was actually quite good.”'][n]+'</p><p>'+lines[voiceIndex]+'</p>'+btn('Revisit the last room','start(idx)')+btn('Rage certificate','card()'))
 }
 function advance(){
+ if(shortGame())return playRound()
  if(mode==='vault')return returnFromVault()
  if(mode==='daily'&&leg<2){leg++;idx=daily[leg];target=-1;attempt=section=elapsed=0;finish=false;clean=true;box.close();reset();return}
  if(mode!=='story'||idx===ROOMS-1)return start(idx===ROOMS-1&&mode==='story'?0:db.stage)
@@ -730,14 +849,14 @@ function draw(now){
  scene(n,now,cam)
  const inverted=zone===6&&vs<0
  if(inverted){c.save();c.translate(0,216);c.scale(1,-1)}
- const zoom=(film?film.traps:traps).find(a=>a.trick===3&&a.trigger!=null&&frame>=a.trigger&&frame<a.trigger+100)
+ const zoom=(film?film.traps:traps).find(a=>!a.stolen&&a.trick===3&&a.trigger!=null&&frame>=a.trigger&&frame<a.trigger+100)
  c.save()
  if(zoom){
   const factor=1-.18*Math.sin((frame-zoom.trigger)*Math.PI/100)
   c.translate(0,167*(1-factor));c.scale(factor,factor)
  }
  c.translate(-Math.floor(cam),0)
- let boxes=(film?film.traps:traps).filter(a=>a.x>cam-130&&a.x<cam+680).map(a=>[a,liveShape({...a,trigger:a.trigger>frame?null:a.trigger},frame)])
+ let boxes=(film?film.traps:traps).filter(a=>!a.stolen&&a.x>cam-130&&a.x<cam+680).map(a=>[a,liveShape({...a,trigger:a.trigger>frame?null:a.trigger},frame)])
  // Harmless traps keep their original animation. A mint floor spans spent pits.
  const extras=[]
  for(const [a,b] of boxes){
@@ -755,6 +874,10 @@ function draw(now){
   if(a.code&&b.x<a.x+40&&Math.abs(x-b.x)<19)rect(b.x-8,165,16,2,mint)
  }
  if(!got){let sx=film?film.seal:seal;rect(sx-5,107,10,12,ink);rect(sx-4,108,8,10,'gold');rect(sx-2,109,2,7,'white')}
+ for(const a of film?film.traps:traps)if(a.stolen){
+  rect(a.x-21,163,43,5,mint);rect(a.x-21,145,43,13,ink)
+  letters(c,'YOURS',a.x-14,148,1,mint)
+ }
  flag(SPAN+30,false)
  if(dead&&!film)dieArt(x,y)
  else sprite(c,Math.round(x)-7,Math.round(y),d,frame,film?film.avatar:db.avatar)
@@ -770,32 +893,36 @@ function draw(now){
  if(mode==='vault'&&!film){rect(0,0,480,7,ink);rect(0,209,480,7,ink);letters(c,'REC   0'+(signal()+1),410,15,1,'white')}
  if(match?.playing&&match.slowUntil>performance.now()){rect(190,8,100,16,ink);letters(c,'JAMMED',221,13,1,'#ff7788')}
  if(film&&!film.number){rect(8,8,95,15,ink);letters(c,'REPLAY   ESC',13,12,1,mint)}
+ if(shortGame()&&!film){shortHud(x);$('progress').style.width=100*(round.act+Math.min(1,Math.max(0,x-30)/SPAN))/3+'%'}
  $('clock').textContent=fmt(mode==='daily'?total:elapsed);$('deaths').textContent='☠ '+loss
- $('progress').style.width=100*((film?film.section:section)%SECTIONS+Math.max(0,x-30)/SPAN)/SECTIONS+'%'
+ if(!shortGame()||film)$('progress').style.width=100*((film?film.section:section)%SECTIONS+Math.max(0,x-30)/SPAN)/SECTIONS+'%'
 }
 function btn(label,fn,primary=false){return '<button class="'+(primary?'primary':'')+'" onclick="'+fn+'">'+label+'</button>'}
-function modal(title,html){
+function modal(title,html,noBack=false){
  if(showtime){showtime=0;fanfare.pause();advance();return}
- held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing||match)?'':'<div>'+btn(finish?'Continue':'Back',finish?'advance()':'box.close()')+'</div>')
+ held={};box.innerHTML='<h2>'+title+'</h2>'+html+((decision||choosing||match||noBack)?'':'<div>'+btn(finish?shortGame()?'Results':'Continue':'Back',finish?shortGame()?'recap()':'advance()':'box.close()')+'</div>')
  if(!box.open)box.showModal();box.scrollTop=0;save()
 }
 box.oncancel=e=>{if(finish||choosing||decision||(match&&!match.playing)||match?.done)e.preventDefault()}
 function picker(){
  choosing=true
- modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.slice(0,personal()?4:3).map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.','Your worst obstacle gets extra practice.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
+ if(boot&&!campaignChosen&&(!location.hash||location.hash==='#last-laugh'))return launchMenu()
+ modal('Pick your victim.', '<p>Same hitbox. Six different ways to look disappointed.</p><div class="pick">'+cast.map((v,i)=>'<button onclick="draft='+i+';picker()" aria-pressed="'+(draft===i)+'" class="'+(draft===i?'selected':'')+'"><canvas width="24" height="24" id="av'+i+'"></canvas>'+v+'</button>').join('')+'</div><p>Difficulty</p>'+levels.slice(0,personal()?4:3).map((v,i)=>'<button class="'+(diff===i?'selected':'')+'" aria-pressed="'+(diff===i)+'" onclick="diff='+i+';picker()">'+v+'</button>').join('')+'<p>'+['Standard timing. The traps still lie.','Faster traps and wider gaps.','Fastest traps. Bring a spare keyboard.','Your worst obstacle gets extra practice.'][diff]+'</p>'+btn(db.stage||db.section?'Continue run':'Start run','enterGame()',true)+(boot&&campaignChosen?btn('Back','campaignChosen=false;picker()'):'')+btn(db.speech?'Voice on':'Voice off','toggleVoice();picker()'))
  cast.forEach((_,i)=>sprite($('av'+i).getContext('2d'),5,8,1,0,i))
 }
 let boot=true
 function enterGame(){
  choosing=false;db.avatar=draft;box.close();if(!boot&&db.diff!==diff)changeDifficulty(diff);db.diff=diff;save()
- if(boot&&location.hash){boot=false;challenge(location.hash.slice(1));return}
+ if(boot&&location.hash&&location.hash!=='#last-laugh'){boot=false;challenge(location.hash.slice(1));return}
  else if(boot)start(db.stage)
  boot=false
  say(db.lastSeen&&Date.now()-db.lastSeen>172800000?range(88):diff===3?range(216):db.time?[15,10]:[10])
  db.lastSeen=Date.now();save()
 }
 function rows(items){return items.map(([a,b])=>'<article>'+a+'<span>'+b+'</span></article>').join('')}
-function pause(){if(match)return raceMenu();modal('Take your time.',btn('Resume','box.close()',true)+btn('Online','multiplayer()')+(mode==='vault'?btn('Leave channel','returnFromVault()'):btn('Recordings','journal()'))+btn('Global daily','board()')+btn('Failure clip','clip()')+btn('Rooms','choose()')+btn('Boss practice','practice()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
+function pause(){if(match)return raceMenu()
+ if(shortGame())return modal('Last Laugh', '<p>Reach three green flags. On the second hit, a trap becomes yours. A gold seal in each act unlocks a different ending.</p>'+btn('Resume','box.close()',true)+btn('Restart round','playRound()')+btn('Campaign','start(db.stage)')+btn('Failure clip','clip()'))
+ modal('Take your time.',btn('Resume','box.close()',true)+btn('Last Laugh','playRound()')+btn('Online','multiplayer()')+(mode==='vault'?btn('Leave channel','returnFromVault()'):btn('Recordings','journal()'))+btn('Global daily','board()')+btn('Failure clip','clip()')+btn('Rooms','choose()')+btn('Boss practice','practice()')+btn('Daily','dailyMenu()')+btn('Rage stats','stats()')+btn('Awards','awards()')+btn('Settings','settings()')+btn('Times & replay','records()')+btn('Challenge','share()')+'<p>Tap jump for a short hop. Hold for height. Green flags save your campaign. Collect gold seals above the path. R retries this section.</p>')}
 function stats(){modal('Rage stats',rows([['Total deaths',db.fails],['Longest failure streak',db.longest],['Nemesis',nemesis()],['Falls',db.falls],['Spike hugs',db.spikes],['Near misses',db.near],['Jumps',db.jumps],['Time donated',Math.floor(db.time/216000)+'h '+Math.floor(db.time/3600%60)+'m'],['Endings found',db.endings.length],['Gold seals',Object.keys(db.seals).length],['Awards',db.badges.length+'/'+badges.length]])+btn('Rage certificate','card()'))}
 function awards(){modal('Awards · '+db.badges.length+'/'+badges.length,rows(badges.map(([a,b],i)=>[db.badges.includes(i)?'<b>★ '+a+'</b>':'☆ '+a,b])))}
 function settings(){modal('Settings',btn('Effects '+(db.sound?'on':'off'),'db.sound=!db.sound;settings()')+btn('Narration '+(db.speech?'on':'off'),'toggleVoice();settings()')+(mode==='story'?btn('Change avatar','picker()'):'')+btn('Death animations','effectsMenu()')+btn('Boss practice','practice()')+levels.slice(0,personal()?4:3).map((v,i)=>btn(v,'changeDifficulty('+i+')',i===db.diff)).join('')+'<p>Changing difficulty restarts the current section. Daily runs use Cruel. Saves stay in this browser.</p>')}
@@ -810,7 +937,7 @@ function choose(page=Math.floor(db.stage/12)){
 }
 function start(i,m='story'){
  showtime=0;fanfare.pause()
- mode=m;leg=total=loss=0;idx=i;finish=decision=false;challengeTarget=0
+ film=null;mode=m;leg=total=loss=0;idx=i;finish=decision=false;challengeTarget=0
  let resume=m==='story'&&idx===db.stage
  target=resume?db.target:-1;section=resume?db.section:0;elapsed=resume?db.elapsed:0;attempt=resume?db.attempt:0;clean=!attempt&&!elapsed
  if(m==='practice')section=5
@@ -922,6 +1049,11 @@ function clip(){
 }
 
 function share(){
+ if(shortGame()){
+  modal('Challenge a friend','<input readonly id="msg">'+btn('Share or copy','send()',true))
+  $('msg').value='Last Laugh · '+(finish?'Beat my '+fmt(elapsed)+' with '+loss+' deaths.':'Can you steal the show?')+' '+location.href.split('#')[0]+'#last-laugh'
+  return
+ }
  if(mode==='vault')return card()
  if(mode==='practice')return modal('Boss practice',btn('Rage certificate','card()')+btn('Other bosses','practice()'))
  let d=mode==='daily',score=d?(db.daily?.day===day?db.daily.time:0):db.times[id()]

@@ -19,3 +19,7 @@ Daily → Global scores shows the fastest 25 times for the UTC day. Complete all
 Online → Quick match pairs runners automatically. For 2–6 people choose Private room, copy the invite, then have friends use Join race or Watch. A private host starts the countdown. Q or Jam slows the leading eligible rival for three seconds on the ground. Cooldown is 18 seconds. Standings and spectators show progress, deaths and placements updated about once a second. Menus do not pause the server clock. Finish order is based on arrival at the server. Results are casual and client-reported. Room codes expire after two hours. The arena.sql migration runs on the same dedicated project as daily scores.
 
 Spoken reactions use only quips.mp3 (48 lines at 1.08×). Voice off gives text reactions from the full script. Both keep a 40-line exclusion window.
+
+## Last Laugh
+
+[Play the three-flag round](https://akifkhan-dev.github.io/worlds-easiest-game/#last-laugh) in a browser with a keyboard or touchscreen. Pick an avatar and press Play Last Laugh. Each trap changes after it catches you once. If it catches you again, it becomes a safe mint tile for that round. Gold seals survive retries. Chase a faster time, try a clean run or collect all three seals. Play again resets the traps. Long campaign opens the original adventure with its own progress and difficulty.
